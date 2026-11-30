@@ -1,24 +1,26 @@
-<p><strong>npcmaul</strong></p>
-
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-tagline-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/typing-tagline-light.svg" />
-    <img src="./assets/typing-tagline-light.svg" width="540" alt="AI Solution Architect &amp; Leverage Strategist" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-title-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-title-light.svg" />
+    <img src="./assets/header-title-light.svg" width="480" alt="npcmaul - maulanabdulaziz" />
   </picture>
+</p>
+
+<p>
+  <img src="./assets/typing-tagline.svg" width="480" alt="Building autonomous systems that scale human capability." />
 </p>
 
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img src="./assets/stack-light.svg" width="548" alt="Tech Stack" />
+    <img src="./assets/stack-light.svg" width="480" alt="Tech Stack" />
   </picture>
 </p>
 
 <p>
   <a href="https://github.com/npcmaul?tab=repositories">
-    <img src="./galaxy.svg" width="100%" alt="npcmaul Cosmic Telemetry Galaxy" />
+    <img src="./galaxy.svg" width="480" alt="npcmaul Cosmic Telemetry Galaxy" />
   </a>
 </p>
 

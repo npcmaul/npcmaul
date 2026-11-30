@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate clean typing taglines, stack icon grid (no text/badges), and Bloomberg 3D galaxy."""
+"""Generate monospace header, restored terminal typing tagline, transparent grouped stack icons, and 4:3 Bloomberg galaxy."""
 
 from __future__ import annotations
 
@@ -16,21 +16,37 @@ FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sa
 FONT_MONO = "ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace"
 
 
-def build_typing_tagline(mode: str) -> str:
-    """Transparent 14px typing quote matching GitHub default text colors."""
-    ink = "#1f2328" if mode == "light" else "#e6edf3"
-    caret = "#0969da" if mode == "light" else "#58a6ff"
+def build_header_title(mode: str) -> str:
+    """Transparent monospace profile name + gray handle matching Cosmic Telemetry typography."""
+    primary = "#1f2328" if mode == "light" else "#e6edf3"
+    secondary = "#656d76" if mode == "light" else "#8b949e"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 28" width="540" height="28">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 70" width="480" height="70" fill="none" role="img" aria-label="npcmaul - maulanabdulaziz">
+  <title>npcmaul - maulanabdulaziz</title>
+  <text x="2" y="34" font-family="{FONT_MONO}" font-size="34" font-weight="700" letter-spacing="-0.6" fill="{primary}">npcmaul</text>
+  <text x="3" y="56" font-family="{FONT_MONO}" font-size="14" font-weight="500" fill="{secondary}">maulanabdulaziz</text>
+</svg>
+"""
+
+
+def build_typing_tagline() -> str:
+    """Original Bloomberg Terminal typing tagline (unchanged theme)."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 30" width="480" height="30">
   <style>
     .tagline {{
-      font-family: {FONT_SANS};
-      font-size: 14px;
-      font-weight: 400;
-      fill: {ink};
+      font-family: {FONT_MONO};
+      font-size: 12.5px;
+      font-weight: 600;
+      fill: #FF9E00;
+    }}
+    .prompt {{
+      font-family: {FONT_MONO};
+      font-size: 12.5px;
+      font-weight: 700;
+      fill: #00D084;
     }}
     .cursor {{
-      fill: {caret};
+      fill: #00D084;
       animation: blink 0.9s step-end infinite;
     }}
     @keyframes blink {{
@@ -39,33 +55,35 @@ def build_typing_tagline(mode: str) -> str:
     }}
   </style>
 
-  <clipPath id="type-clip-{mode}">
-    <rect x="2" y="0" width="0" height="28">
+  <text x="2" y="20" class="prompt">&gt;_</text>
+
+  <clipPath id="type-clip">
+    <rect x="24" y="0" width="0" height="30">
       <animate attributeName="width"
-        values="0;305;305;0;0;375;375;0;0;390;390;0"
+        values="0;438;438;0;0;348;348;0;0;448;448;0"
         keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
         dur="13.5s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
-  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})">
-    AI Solution Architect &amp; Leverage Strategist.
+  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)">
+    Building autonomous systems that scale human capability.
     <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.32;0.33;0.34;0.65;0.66;0.67;0.98;0.99;0.995;0.998;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})" opacity="0">
-    Building autonomous systems that scale human capability.
+  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)" opacity="0">
+    AI Solution Architect &amp; Leverage Strategist.
     <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.33;0.34;0.66;0.67;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})" opacity="0">
+  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)" opacity="0">
     Turning engineering complexity into compounding leverage.
     <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.33;0.66;0.67;0.68;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <rect x="2" y="6" width="2" height="15" rx="1" class="cursor">
+  <rect x="24" y="8" width="6.5" height="15" rx="1" class="cursor">
     <animate attributeName="x"
-      values="2;307;307;2;2;377;377;2;2;392;392;2"
+      values="24;462;462;24;24;372;372;24;24;472;472;24"
       keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
       dur="13.5s" repeatCount="indefinite"/>
   </rect>
@@ -74,13 +92,10 @@ def build_typing_tagline(mode: str) -> str:
 
 
 def build_stack_icons(mode: str) -> str:
-    """Clean 12x4 uniform icon tile grid without outer frame, text labels, or badges."""
+    """Transparent grouped tech stack logos (zero borders/cards, aligned to 480px width)."""
     paths = json.loads(ICONS_PATH.read_text(encoding="utf-8"))
+    label_color = "#656d76" if mode == "light" else "#8b949e"
 
-    tile_fill = "#f6f8fa" if mode == "light" else "#161b22"
-    tile_stroke = "#d0d7de" if mode == "light" else "#30363d"
-
-    # Custom lightweight vector marks (24x24 viewBox) for tools absent from Simple Icons CDN
     custom_marks: dict[str, str] = {
         "matplotlib": (
             '<circle cx="12" cy="12" r="9" fill="none" stroke="CURRENT" stroke-width="1.6"/>'
@@ -127,102 +142,122 @@ def build_stack_icons(mode: str) -> str:
         ),
     }
 
-    # (label, key_or_custom, light_color, dark_color) - exactly 48 items (12 cols x 4 rows)
-    items = [
-        ("Python", "python", "#3776AB", "#4B8BBE"),
-        ("TypeScript", "typescript", "#3178C6", "#3B82F6"),
-        ("JavaScript", "javascript", "#CA8A04", "#F7DF1E"),
-        ("C++", "cplusplus", "#00599C", "#38BDF8"),
-        ("C", "c", "#5C6BC0", "#93C5FD"),
-        ("Java", "openjdk", "#EA580C", "#FB923C"),
-        ("Nix", "nixos", "#5277C3", "#7EBAAE"),
-        ("HTML5", "html5", "#E34F26", "#F97316"),
-        ("CSS3", "css", "#1572B6", "#38BDF8"),
-        ("Bash", "gnubash", "#3F8E1E", "#4EAA25"),
-        ("Jupyter Notebook", "jupyter", "#F37626", "#FB923C"),
-        ("Google Colab", "googlecolab", "#D97706", "#F9AB00"),
-
-        ("NumPy", "numpy", "#0284C7", "#4DABCF"),
-        ("Pandas", "pandas", "#150458", "#818CF8"),
-        ("scikit-learn", "scikitlearn", "#EA580C", "#F7931E"),
-        ("Matplotlib", "matplotlib", "#11557C", "#38BDF8"),
-        ("Seaborn", "seaborn", "#4C72B0", "#60A5FA"),
-        ("DuckDB", "duckdb", "#CA8A04", "#FFF000"),
-        ("Polars", "polars", "#CD792C", "#F59E0B"),
-        ("SQLite", "sqlite", "#003B57", "#38BDF8"),
-        ("Hugging Face", "huggingface", "#D97706", "#FFD21E"),
-        ("React", "react", "#0284C7", "#61DAFB"),
-        ("React Router", "reactrouter", "#CA4245", "#F43F5E"),
-        ("Vite", "vite", "#646CFF", "#818CF8"),
-
-        ("Tailwind CSS", "tailwindcss", "#0891B2", "#38BDF8"),
-        ("Zustand", "zustand", "#B45309", "#F59E0B"),
-        ("Node.js", "nodedotjs", "#4D8B3E", "#5FA04E"),
-        ("Flask", "flask", "#1F2328", "#E6EDF3"),
-        ("OpenAI / Codex", "openai", "#10A37F", "#34D399"),
-        ("Google Gemini", "googlegemini", "#4285F4", "#60A5FA"),
-        ("Claude / Anthropic", "anthropic", "#C26040", "#D97757"),
-        ("Antigravity", "antigravity", "#2563EB", "#60A5FA"),
-        ("OpenCode", "opencode", "#059669", "#34D399"),
-        ("GitHub Copilot", "githubcopilot", "#1F2328", "#E6EDF3"),
-        ("Git", "git", "#F05032", "#F87171"),
-        ("GitHub Actions", "githubactions", "#2088FF", "#60A5FA"),
-
-        ("Docker", "docker", "#2496ED", "#38BDF8"),
-        ("Arch Linux", "archlinux", "#1793D1", "#38BDF8"),
-        ("Omarchy", "omarchy", "#0284C7", "#38BDF8"),
-        ("tmux", "tmux", "#15803D", "#22C55E"),
-        ("Arduino / ESP32", "arduino", "#00878F", "#2DD4BF"),
-        ("Ruff", "ruff", "#65A30D", "#D7FF64"),
-        ("Mypy", "mypy", "#2B7BBA", "#60A5FA"),
-        ("Pytest", "pytest", "#0A9EDC", "#38BDF8"),
-        ("Hypothesis", "hypothesis", "#DB2777", "#F472B6"),
-        ("Gitleaks", "gitleaks", "#DC2626", "#F87171"),
-        ("Excalidraw", "excalidraw", "#6965DB", "#818CF8"),
-        ("Obsidian", "obsidian", "#7C3AED", "#A78BFA"),
+    groups = [
+        (
+            "Software Engineering",
+            [
+                ("TypeScript", "typescript", "#3178C6", "#3B82F6"),
+                ("JavaScript", "javascript", "#CA8A04", "#F7DF1E"),
+                ("C++", "cplusplus", "#00599C", "#38BDF8"),
+                ("C", "c", "#5C6BC0", "#93C5FD"),
+                ("Java", "openjdk", "#EA580C", "#FB923C"),
+                ("HTML5", "html5", "#E34F26", "#F97316"),
+                ("CSS3", "css", "#1572B6", "#38BDF8"),
+                ("React", "react", "#0284C7", "#61DAFB"),
+                ("React Router", "reactrouter", "#CA4245", "#F43F5E"),
+                ("Vite", "vite", "#646CFF", "#818CF8"),
+                ("Tailwind CSS", "tailwindcss", "#0891B2", "#38BDF8"),
+                ("Zustand", "zustand", "#B45309", "#F59E0B"),
+                ("Node.js", "nodedotjs", "#4D8B3E", "#5FA04E"),
+                ("Flask", "flask", "#1F2328", "#E6EDF3"),
+            ],
+        ),
+        (
+            "AI Agent",
+            [
+                ("OpenAI / Codex", "openai", "#10A37F", "#34D399"),
+                ("Google Gemini", "googlegemini", "#4285F4", "#60A5FA"),
+                ("Claude / Anthropic", "anthropic", "#C26040", "#D97757"),
+                ("Antigravity", "antigravity", "#2563EB", "#60A5FA"),
+                ("OpenCode", "opencode", "#059669", "#34D399"),
+                ("GitHub Copilot", "githubcopilot", "#1F2328", "#E6EDF3"),
+            ],
+        ),
+        (
+            "Data Science",
+            [
+                ("Python", "python", "#3776AB", "#4B8BBE"),
+                ("Jupyter Notebook", "jupyter", "#F37626", "#FB923C"),
+                ("Google Colab", "googlecolab", "#D97706", "#F9AB00"),
+                ("NumPy", "numpy", "#0284C7", "#4DABCF"),
+                ("Pandas", "pandas", "#150458", "#818CF8"),
+                ("scikit-learn", "scikitlearn", "#EA580C", "#F7931E"),
+                ("Matplotlib", "matplotlib", "#11557C", "#38BDF8"),
+                ("Seaborn", "seaborn", "#4C72B0", "#60A5FA"),
+                ("DuckDB", "duckdb", "#CA8A04", "#FFF000"),
+                ("Polars", "polars", "#CD792C", "#F59E0B"),
+                ("SQLite", "sqlite", "#003B57", "#38BDF8"),
+                ("Hugging Face", "huggingface", "#D97706", "#FFD21E"),
+            ],
+        ),
+        (
+            "Development Environment",
+            [
+                ("Git", "git", "#F05032", "#F87171"),
+                ("GitHub Actions", "githubactions", "#2088FF", "#60A5FA"),
+                ("Docker", "docker", "#2496ED", "#38BDF8"),
+                ("Arch Linux", "archlinux", "#1793D1", "#38BDF8"),
+                ("Omarchy", "omarchy", "#0284C7", "#38BDF8"),
+                ("Nix", "nixos", "#5277C3", "#7EBAAE"),
+                ("tmux", "tmux", "#15803D", "#22C55E"),
+                ("Bash", "gnubash", "#3F8E1E", "#4EAA25"),
+                ("Arduino / ESP32", "arduino", "#00878F", "#2DD4BF"),
+                ("Ruff", "ruff", "#65A30D", "#D7FF64"),
+                ("Mypy", "mypy", "#2B7BBA", "#60A5FA"),
+                ("Pytest", "pytest", "#0A9EDC", "#38BDF8"),
+                ("Hypothesis", "hypothesis", "#DB2777", "#F472B6"),
+                ("Gitleaks", "gitleaks", "#DC2626", "#F87171"),
+                ("Excalidraw", "excalidraw", "#6965DB", "#818CF8"),
+                ("Obsidian", "obsidian", "#7C3AED", "#A78BFA"),
+            ],
+        ),
     ]
 
-    cols = 12
-    tile = 38
-    gap = 8
-    pad = 2
-    rows = (len(items) + cols - 1) // cols
-    w = pad * 2 + cols * tile + (cols - 1) * gap
-    h = pad * 2 + rows * tile + (rows - 1) * gap
+    w = 480
+    max_cols = 12
+    icon_size = 24
+    col_step = 39
+    row_step = 34
 
-    tiles_svg: list[str] = []
-    for idx, (label, slug, col_l, col_d) in enumerate(items):
-        r = idx // cols
-        c = idx % cols
-        x = pad + c * (tile + gap)
-        y = pad + r * (tile + gap)
-        color = col_l if mode == "light" else col_d
-
-        if slug in paths:
-            inner = f'<path d="{paths[slug]}" fill="{color}"/>'
-        else:
-            inner = custom_marks[slug].replace("CURRENT", color)
-
-        # 24x24 icon scaled to 20x20 centered inside 38x38 tile -> offset +9, scale 20/24 = 0.8333
-        tiles_svg.append(
-            f'  <g transform="translate({x}, {y})">\n'
-            f'    <title>{escape(label)}</title>\n'
-            f'    <rect x="0" y="0" width="{tile}" height="{tile}" rx="9" fill="{tile_fill}" stroke="{tile_stroke}" stroke-width="1"/>\n'
-            f'    <g transform="translate(9, 9) scale(0.833333)">{inner}</g>\n'
-            f'  </g>'
+    svg_parts: list[str] = []
+    cur_y = 14
+    for title, items in groups:
+        svg_parts.append(
+            f'  <text x="2" y="{cur_y}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" fill="{label_color}">{escape(title)}</text>'
         )
+        cur_y += 12
+        for idx, (label, slug, col_l, col_d) in enumerate(items):
+            r = idx // max_cols
+            c = idx % max_cols
+            x = 2 + c * col_step
+            y = cur_y + r * row_step
+            color = col_l if mode == "light" else col_d
+            inner = (
+                f'<path d="{paths[slug]}" fill="{color}"/>'
+                if slug in paths
+                else custom_marks[slug].replace("CURRENT", color)
+            )
+            svg_parts.append(
+                f'  <g transform="translate({x}, {y})">'
+                f'<title>{escape(label)}</title>'
+                f'<rect x="0" y="0" width="{icon_size}" height="{icon_size}" fill="transparent"/>'
+                f'{inner}</g>'
+            )
+        rows = (len(items) + max_cols - 1) // max_cols
+        cur_y += rows * row_step + 14
 
+    total_h = cur_y - 4
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" fill="none" role="img" aria-label="Tech Stack Icons">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {total_h}" width="{w}" height="{total_h}" fill="none" role="img" aria-label="Tech Stack">\n'
         f'  <title>Tech Stack</title>\n'
-        + "\n".join(tiles_svg)
+        + "\n".join(svg_parts)
         + "\n</svg>\n"
     )
 
 
 def build_galaxy_bloomberg() -> str:
-    """3D whirling galaxy adapted from morgan-mordata with Bloomberg Terminal palette."""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" height="100%">
+    """4:3 (480x360) 3D whirling galaxy with Bloomberg Terminal palette and 1:1 readable typography."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
   <defs>
     <radialGradient id="spaceBg" cx="50%" cy="50%" r="72%">
       <stop offset="0%" stop-color="#141C2B" />
@@ -262,7 +297,7 @@ def build_galaxy_bloomberg() -> str:
     </linearGradient>
 
     <filter id="starGlow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="2.6" result="blur" />
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -270,177 +305,167 @@ def build_galaxy_bloomberg() -> str:
     </filter>
 
     <filter id="softNebula" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="16" />
+      <feGaussianBlur stdDeviation="14" />
     </filter>
 
     <clipPath id="cardClip">
-      <rect x="2" y="2" width="896" height="436" rx="12" ry="12" />
+      <rect x="1.5" y="1.5" width="477" height="357" rx="10" ry="10" />
     </clipPath>
   </defs>
 
   <g clip-path="url(#cardClip)">
-    <rect width="900" height="440" fill="url(#spaceBg)" />
+    <rect width="480" height="360" fill="url(#spaceBg)" />
 
     <g stroke="#1E293B" stroke-width="0.5" opacity="0.35">
-      <line x1="0" y1="110" x2="900" y2="110" />
-      <line x1="0" y1="220" x2="900" y2="220" />
-      <line x1="0" y1="330" x2="900" y2="330" />
-      <line x1="225" y1="0" x2="225" y2="440" />
-      <line x1="450" y1="0" x2="450" y2="440" />
-      <line x1="675" y1="0" x2="675" y2="440" />
+      <line x1="0" y1="90" x2="480" y2="90" />
+      <line x1="0" y1="180" x2="480" y2="180" />
+      <line x1="0" y1="270" x2="480" y2="270" />
+      <line x1="120" y1="0" x2="120" y2="360" />
+      <line x1="240" y1="0" x2="240" y2="360" />
+      <line x1="360" y1="0" x2="360" y2="360" />
     </g>
 
     <g fill="#E2E8F0">
-      <circle cx="68" cy="56" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite" /></circle>
-      <circle cx="155" cy="84" r="1" opacity="0.5" />
-      <circle cx="235" cy="46" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.2s" repeatCount="indefinite" /></circle>
-      <circle cx="345" cy="62" r="0.9" opacity="0.5" />
-      <circle cx="525" cy="48" r="1.3" opacity="0.75"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.8s" repeatCount="indefinite" /></circle>
-      <circle cx="655" cy="70" r="1" opacity="0.5" />
-      <circle cx="790" cy="58" r="1.4" opacity="0.85"><animate attributeName="opacity" values="0.9;0.25;0.9" dur="3.7s" repeatCount="indefinite" /></circle>
-      <circle cx="842" cy="116" r="1.1" opacity="0.55" />
-      <circle cx="52" cy="175" r="1.2" opacity="0.6" />
-      <circle cx="86" cy="318" r="1.1" opacity="0.5" />
-      <circle cx="142" cy="382" r="1.3" opacity="0.75"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="3.5s" repeatCount="indefinite" /></circle>
-      <circle cx="280" cy="394" r="1" opacity="0.5" />
-      <circle cx="615" cy="390" r="1.3" opacity="0.7"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4s" repeatCount="indefinite" /></circle>
-      <circle cx="768" cy="374" r="1" opacity="0.55" />
-      <circle cx="836" cy="322" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.9s" repeatCount="indefinite" /></circle>
+      <circle cx="42" cy="48" r="1.1" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite" /></circle>
+      <circle cx="115" cy="70" r="0.9" opacity="0.5" />
+      <circle cx="195" cy="42" r="1.2" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4.2s" repeatCount="indefinite" /></circle>
+      <circle cx="315" cy="52" r="1.1" opacity="0.7"><animate attributeName="opacity" values="0.3;0.95;0.3" dur="2.8s" repeatCount="indefinite" /></circle>
+      <circle cx="426" cy="58" r="1.2" opacity="0.85"><animate attributeName="opacity" values="0.9;0.25;0.9" dur="3.7s" repeatCount="indefinite" /></circle>
+      <circle cx="36" cy="175" r="1" opacity="0.6" />
+      <circle cx="62" cy="292" r="1.1" opacity="0.75"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="3.5s" repeatCount="indefinite" /></circle>
+      <circle cx="385" cy="306" r="1.1" opacity="0.7"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="4s" repeatCount="indefinite" /></circle>
+      <circle cx="442" cy="245" r="1.2" opacity="0.8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.9s" repeatCount="indefinite" /></circle>
     </g>
 
     <g stroke-linecap="round">
-      <line x1="0" y1="0" x2="48" y2="16" stroke="#00D084" stroke-width="1.5" opacity="0">
-        <animateMotion path="M 90,55 L 440,175" dur="5.5s" repeatCount="indefinite" />
+      <line x1="0" y1="0" x2="34" y2="12" stroke="#00D084" stroke-width="1.3" opacity="0">
+        <animateMotion path="M 48,46 L 235,145" dur="5.5s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0.9;0.9;0;0" keyTimes="0;0.08;0.22;0.32;1" dur="5.5s" repeatCount="indefinite" />
       </line>
-      <line x1="0" y1="0" x2="-44" y2="18" stroke="#FF9E00" stroke-width="1.5" opacity="0">
-        <animateMotion path="M 830,85 L 510,215" dur="7s" repeatCount="indefinite" />
+      <line x1="0" y1="0" x2="-30" y2="14" stroke="#FF9E00" stroke-width="1.3" opacity="0">
+        <animateMotion path="M 440,72 L 275,175" dur="7s" repeatCount="indefinite" />
         <animate attributeName="opacity" values="0;0;0.85;0.85;0;0" keyTimes="0;0.45;0.52;0.66;0.75;1" dur="7s" repeatCount="indefinite" />
       </line>
     </g>
 
-    <g transform="translate(450, 224) scale(1, 0.48)">
-      <ellipse cx="0" cy="0" rx="340" ry="310" fill="url(#nebulaAmber)" filter="url(#softNebula)" />
-      <ellipse cx="30" cy="-15" rx="270" ry="245" fill="url(#nebulaEmerald)" filter="url(#softNebula)" />
+    <!-- 3D Tilted Whirling Galaxy scaled cleanly for 4:3 (480x360) -->
+    <g transform="translate(240, 184) scale(1, 0.58)">
+      <ellipse cx="0" cy="0" rx="190" ry="175" fill="url(#nebulaAmber)" filter="url(#softNebula)" />
+      <ellipse cx="16" cy="-10" rx="150" ry="138" fill="url(#nebulaEmerald)" filter="url(#softNebula)" />
 
-      <circle cx="0" cy="0" r="140" fill="none" stroke="#FF9E00" stroke-opacity="0.30" stroke-width="1.2" stroke-dasharray="5 7" />
-      <circle cx="0" cy="0" r="225" fill="none" stroke="#00D084" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 9" />
-      <circle cx="0" cy="0" r="315" fill="none" stroke="#38BDF8" stroke-opacity="0.20" stroke-width="1.2" stroke-dasharray="3 11" />
+      <circle cx="0" cy="0" r="76" fill="none" stroke="#FF9E00" stroke-opacity="0.32" stroke-width="1.1" stroke-dasharray="4 6" />
+      <circle cx="0" cy="0" r="126" fill="none" stroke="#00D084" stroke-opacity="0.26" stroke-width="1.1" stroke-dasharray="4 8" />
+      <circle cx="0" cy="0" r="176" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.1" stroke-dasharray="3 9" />
 
       <g>
         <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite" />
-        <path d="M 0,0 C 55,-15 110,20 135,85 C 165,165 95,265 -20,295 C -145,325 -275,245 -315,115" fill="none" stroke="url(#armGradEmerald)" stroke-width="14" stroke-linecap="round" opacity="0.48" />
-        <path d="M 0,0 C -55,15 -110,-20 -135,-85 C -165,-165 -95,-265 20,-295 C 145,-325 275,-245 315,-115" fill="none" stroke="url(#armGradAmber)" stroke-width="14" stroke-linecap="round" opacity="0.48" />
-        <path d="M 0,0 C 15,55 -20,110 -85,135 C -165,165 -265,95 -295,-20 C -325,-145 -245,-275 -115,-315" fill="none" stroke="url(#armGradEmerald)" stroke-width="10" stroke-linecap="round" opacity="0.34" />
-        <path d="M 0,0 C -15,-55 20,-110 85,-135 C 165,-165 265,-95 295,20 C 325,145 245,275 115,315" fill="none" stroke="url(#armGradAmber)" stroke-width="10" stroke-linecap="round" opacity="0.34" />
+        <path d="M 0,0 C 31,-9 62,11 76,48 C 92,92 53,148 -11,165 C -81,182 -154,137 -176,64" fill="none" stroke="url(#armGradEmerald)" stroke-width="10" stroke-linecap="round" opacity="0.48" />
+        <path d="M 0,0 C -31,9 -62,-11 -76,-48 C -92,-92 -53,-148 11,-165 C 81,-182 154,-137 176,-64" fill="none" stroke="url(#armGradAmber)" stroke-width="10" stroke-linecap="round" opacity="0.48" />
+        <path d="M 0,0 C 9,31 -11,62 -48,76 C -92,92 -148,53 -165,-11 C -182,-81 -137,-154 -64,-176" fill="none" stroke="url(#armGradEmerald)" stroke-width="7" stroke-linecap="round" opacity="0.34" />
+        <path d="M 0,0 C -9,-31 11,-62 48,-76 C 92,-92 148,-53 165,11 C 182,81 137,154 64,176" fill="none" stroke="url(#armGradAmber)" stroke-width="7" stroke-linecap="round" opacity="0.34" />
         <g fill="#6EE7B7" filter="url(#starGlow)">
-          <circle cx="52" cy="14" r="3" /><circle cx="88" cy="48" r="2.6" /><circle cx="118" cy="96" r="3.4" /><circle cx="122" cy="154" r="2.5" /><circle cx="88" cy="212" r="3.2" /><circle cx="24" cy="264" r="2.6" /><circle cx="-58" cy="292" r="3" /><circle cx="-148" cy="285" r="2.4" /><circle cx="-228" cy="238" r="2.8" /><circle cx="-286" cy="164" r="2.2" />
+          <circle cx="29" cy="8" r="2.2" /><circle cx="50" cy="27" r="2" /><circle cx="66" cy="54" r="2.4" /><circle cx="68" cy="86" r="1.9" /><circle cx="49" cy="119" r="2.3" /><circle cx="13" cy="148" r="2" /><circle cx="-32" cy="164" r="2.2" /><circle cx="-83" cy="160" r="1.8" /><circle cx="-128" cy="133" r="2.1" />
         </g>
         <g transform="rotate(180)" fill="#FCD34D" filter="url(#starGlow)">
-          <circle cx="52" cy="14" r="3" /><circle cx="88" cy="48" r="2.6" /><circle cx="118" cy="96" r="3.4" /><circle cx="122" cy="154" r="2.5" /><circle cx="88" cy="212" r="3.2" /><circle cx="24" cy="264" r="2.6" /><circle cx="-58" cy="292" r="3" /><circle cx="-148" cy="285" r="2.4" /><circle cx="-228" cy="238" r="2.8" /><circle cx="-286" cy="164" r="2.2" />
+          <circle cx="29" cy="8" r="2.2" /><circle cx="50" cy="27" r="2" /><circle cx="66" cy="54" r="2.4" /><circle cx="68" cy="86" r="1.9" /><circle cx="49" cy="119" r="2.3" /><circle cx="13" cy="148" r="2" /><circle cx="-32" cy="164" r="2.2" /><circle cx="-83" cy="160" r="1.8" /><circle cx="-128" cy="133" r="2.1" />
         </g>
       </g>
 
-      <g>
-        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite" />
-        <g fill="#FFFFFF" opacity="0.88">
-          <circle cx="38" cy="-22" r="2.2" /><circle cx="68" cy="-54" r="2" /><circle cx="96" cy="-92" r="2.4" /><circle cx="-38" cy="22" r="2.2" /><circle cx="-68" cy="54" r="2" /><circle cx="-96" cy="92" r="2.4" /><circle cx="28" cy="44" r="2" /><circle cx="-28" cy="-44" r="2" /><circle cx="72" cy="84" r="2.1" /><circle cx="-72" cy="-84" r="2.1" />
-        </g>
-      </g>
-
-      <circle cx="0" cy="0" r="76" fill="url(#coreGlow)">
-        <animate attributeName="r" values="68;86;68" dur="3.4s" repeatCount="indefinite" />
+      <circle cx="0" cy="0" r="46" fill="url(#coreGlow)">
+        <animate attributeName="r" values="40;52;40" dur="3.4s" repeatCount="indefinite" />
       </circle>
-      <circle cx="0" cy="0" r="16" fill="#FFFFFF" filter="url(#starGlow)" />
+      <circle cx="0" cy="0" r="10" fill="#FFFFFF" filter="url(#starGlow)" />
     </g>
 
-    <g transform="translate(450, 224)" font-family="{FONT_MONO}" font-size="11" font-weight="700">
+    <!-- Orbiting Repositories & Systems (10px crisp monospace with dark pill backdrops) -->
+    <g transform="translate(240, 184)" font-family="{FONT_MONO}" font-size="10" font-weight="700">
       <g>
-        <circle r="18" fill="none" stroke="#FF9E00" stroke-width="1.2">
-          <animate attributeName="r" values="12;24;12" dur="2.8s" repeatCount="indefinite" />
+        <circle r="13" fill="none" stroke="#FF9E00" stroke-width="1.1">
+          <animate attributeName="r" values="9;18;9" dur="2.8s" repeatCount="indefinite" />
           <animate attributeName="stroke-opacity" values="0.85;0.05;0.85" dur="2.8s" repeatCount="indefinite" />
         </circle>
-        <circle r="4.5" fill="#FFFFFF" filter="url(#starGlow)" />
-        <rect x="-44" y="-29" width="88" height="17" rx="3" fill="#070A10" fill-opacity="0.92" stroke="#FF9E00" stroke-width="1" />
-        <text x="0" y="-17" text-anchor="middle" fill="#FF9E00">@npcmaul</text>
+        <circle r="3.8" fill="#FFFFFF" filter="url(#starGlow)" />
+        <rect x="-34" y="-28" width="68" height="16" rx="3" fill="#070A10" fill-opacity="0.94" stroke="#FF9E00" stroke-width="0.9" />
+        <text x="0" y="-16.5" text-anchor="middle" fill="#FF9E00">@npcmaul</text>
       </g>
 
       <g>
-        <animateMotion path="M 140,0 A 140,67 0 1,1 -140,0 A 140,67 0 1,1 140,0" dur="20s" repeatCount="indefinite" />
-        <circle r="11" fill="#00D084" fill-opacity="0.25" />
-        <circle r="4" fill="#00D084" filter="url(#starGlow)" />
-        <rect x="-62" y="-23" width="124" height="15" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-12" text-anchor="middle" fill="#6EE7B7">thesis-companion</text>
+        <animateMotion path="M 96,12 A 96,52 0 1,1 -96,-12 A 96,52 0 1,1 96,12" dur="20s" repeatCount="indefinite" />
+        <circle r="8.5" fill="#00D084" fill-opacity="0.25" />
+        <circle r="3.4" fill="#00D084" filter="url(#starGlow)" />
+        <rect x="-56" y="-21" width="112" height="15" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-10" text-anchor="middle" fill="#6EE7B7">thesis-companion</text>
       </g>
 
       <g>
-        <animateMotion path="M -140,0 A 140,67 0 1,1 140,0 A 140,67 0 1,1 -140,0" dur="20s" repeatCount="indefinite" />
-        <circle r="11" fill="#FF9E00" fill-opacity="0.25" />
-        <circle r="4" fill="#FF9E00" filter="url(#starGlow)" />
-        <rect x="-34" y="-23" width="68" height="15" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-12" text-anchor="middle" fill="#FDE68A">dotfiles</text>
+        <animateMotion path="M -96,-12 A 96,52 0 1,1 96,12 A 96,52 0 1,1 -96,-12" dur="20s" repeatCount="indefinite" />
+        <circle r="8.5" fill="#FF9E00" fill-opacity="0.25" />
+        <circle r="3.4" fill="#FF9E00" filter="url(#starGlow)" />
+        <rect x="-31" y="-21" width="62" height="15" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-10" text-anchor="middle" fill="#FDE68A">dotfiles</text>
       </g>
 
       <g>
-        <animateMotion path="M 0,-108 A 225,108 0 1,1 0,108 A 225,108 0 1,1 0,-108" dur="28s" repeatCount="indefinite" />
-        <circle r="10" fill="#38BDF8" fill-opacity="0.25" />
-        <circle r="3.8" fill="#38BDF8" filter="url(#starGlow)" />
-        <rect x="-66" y="-22" width="132" height="15" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">AI_Powered_Resume</text>
+        <animateMotion path="M 0,-73 A 126,73 0 1,1 0,73 A 126,73 0 1,1 0,-73" dur="28s" repeatCount="indefinite" />
+        <circle r="8" fill="#38BDF8" fill-opacity="0.25" />
+        <circle r="3.2" fill="#38BDF8" filter="url(#starGlow)" />
+        <rect x="-58" y="-20" width="116" height="15" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#BAE6FD">AI_Powered_Resume</text>
       </g>
 
       <g>
-        <animateMotion path="M 0,108 A 225,108 0 1,1 0,-108 A 225,108 0 1,1 0,108" dur="28s" repeatCount="indefinite" />
-        <circle r="10" fill="#00D084" fill-opacity="0.25" />
-        <circle r="3.8" fill="#00D084" filter="url(#starGlow)" />
-        <rect x="-56" y="-22" width="112" height="15" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#A7F3D0">Agentic-Systems</text>
+        <animateMotion path="M 0,73 A 126,73 0 1,1 0,-73 A 126,73 0 1,1 0,73" dur="28s" repeatCount="indefinite" />
+        <circle r="8" fill="#00D084" fill-opacity="0.25" />
+        <circle r="3.2" fill="#00D084" filter="url(#starGlow)" />
+        <rect x="-50" y="-20" width="100" height="15" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#A7F3D0">Agentic-Systems</text>
       </g>
 
       <g>
-        <animateMotion path="M 223,-107 A 315,151 0 1,1 -223,107 A 315,151 0 1,1 223,-107" dur="38s" repeatCount="indefinite" />
-        <circle r="9" fill="#FF9E00" fill-opacity="0.22" />
-        <circle r="3.5" fill="#FF9E00" filter="url(#starGlow)" />
-        <rect x="-58" y="-21" width="116" height="14" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#FDE68A">Simple_Porto_Web</text>
+        <animateMotion path="M 124,-72 A 176,102 0 1,1 -124,72 A 176,102 0 1,1 124,-72" dur="38s" repeatCount="indefinite" />
+        <circle r="7.5" fill="#FF9E00" fill-opacity="0.22" />
+        <circle r="3" fill="#FF9E00" filter="url(#starGlow)" />
+        <rect x="-52" y="-19" width="104" height="14" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#FDE68A">Simple_Porto_Web</text>
       </g>
 
       <g>
-        <animateMotion path="M -223,107 A 315,151 0 1,1 223,-107 A 315,151 0 1,1 -223,107" dur="38s" repeatCount="indefinite" />
-        <circle r="9" fill="#38BDF8" fill-opacity="0.22" />
-        <circle r="3.5" fill="#38BDF8" filter="url(#starGlow)" />
-        <rect x="-56" y="-21" width="112" height="14" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">College_Workshop</text>
+        <animateMotion path="M -124,72 A 176,102 0 1,1 124,-72 A 176,102 0 1,1 -124,72" dur="38s" repeatCount="indefinite" />
+        <circle r="7.5" fill="#38BDF8" fill-opacity="0.22" />
+        <circle r="3" fill="#38BDF8" filter="url(#starGlow)" />
+        <rect x="-52" y="-19" width="104" height="14" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#BAE6FD">College_Workshop</text>
       </g>
 
       <g>
-        <animateMotion path="M -223,-107 A 315,151 0 1,1 223,107 A 315,151 0 1,1 -223,-107" dur="38s" repeatCount="indefinite" />
-        <circle r="8.5" fill="#00D084" fill-opacity="0.22" />
-        <circle r="3.3" fill="#00D084" filter="url(#starGlow)" />
-        <rect x="-46" y="-21" width="92" height="14" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#6EE7B7">Nix-Omarchy</text>
+        <animateMotion path="M -124,-72 A 176,102 0 1,1 124,72 A 176,102 0 1,1 -124,-72" dur="38s" repeatCount="indefinite" />
+        <circle r="7.5" fill="#00D084" fill-opacity="0.22" />
+        <circle r="3" fill="#00D084" filter="url(#starGlow)" />
+        <rect x="-42" y="-19" width="84" height="14" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#6EE7B7">Nix-Omarchy</text>
       </g>
 
       <g>
-        <animateMotion path="M 223,107 A 315,151 0 1,1 -223,-107 A 315,151 0 1,1 223,107" dur="38s" repeatCount="indefinite" />
-        <circle r="8.5" fill="#FBBF24" fill-opacity="0.22" />
-        <circle r="3.3" fill="#FBBF24" filter="url(#starGlow)" />
-        <rect x="-52" y="-21" width="104" height="14" rx="3" fill="#070A10" fill-opacity="0.88" />
-        <text x="0" y="-11" text-anchor="middle" fill="#FEF3C7">LeetCode-Craft</text>
+        <animateMotion path="M 124,72 A 176,102 0 1,1 -124,-72 A 176,102 0 1,1 124,72" dur="38s" repeatCount="indefinite" />
+        <circle r="7.5" fill="#FBBF24" fill-opacity="0.22" />
+        <circle r="3" fill="#FBBF24" filter="url(#starGlow)" />
+        <rect x="-46" y="-19" width="92" height="14" rx="3" fill="#070A10" fill-opacity="0.92" />
+        <text x="0" y="-9" text-anchor="middle" fill="#FEF3C7">LeetCode-Craft</text>
       </g>
     </g>
 
-    <g font-family="{FONT_MONO}" font-size="11" letter-spacing="1.2">
-      <circle cx="24" cy="26" r="4" fill="#00D084">
+    <!-- High-Readability Bloomberg HUD -->
+    <g font-family="{FONT_MONO}" font-size="9.8" letter-spacing="0.7">
+      <circle cx="16" cy="20" r="3.2" fill="#00D084">
         <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
       </circle>
-      <text x="36" y="30" fill="#FF9E00" font-weight="700">COSMIC TELEMETRY // NPCMAUL.TERMINAL</text>
-      <text x="876" y="30" text-anchor="end" fill="#00D084" font-weight="700">REPOSITORIES: 09 • ORBIT: LIVE</text>
-      <text x="22" y="418" fill="#64748B">FOCUS: AI ARCHITECTURE • AGENTIC SYSTEMS • LEVERAGE</text>
-      <text x="876" y="418" text-anchor="end" fill="#38BDF8">TAP TO EXPLORE REPOSITORIES ↗</text>
+      <text x="26" y="23.5" fill="#FF9E00" font-weight="700">COSMIC TELEMETRY // NPCMAUL</text>
+      <text x="464" y="23.5" text-anchor="end" fill="#00D084" font-weight="700">REPOS: 09 • LIVE</text>
+      <text x="16" y="344" fill="#94A3B8">AI ARCHITECTURE • AGENTIC SYSTEMS</text>
+      <text x="464" y="344" text-anchor="end" fill="#38BDF8">EXPLORE REPOS ↗</text>
     </g>
 
-    <rect x="2" y="2" width="896" height="436" rx="12" ry="12" fill="none" stroke="#1E293B" stroke-width="1.4" />
+    <rect x="1.5" y="1.5" width="477" height="357" rx="10" ry="10" fill="none" stroke="#1E293B" stroke-width="1.2" />
   </g>
 </svg>
 """
@@ -454,10 +479,11 @@ def write_svg(path: Path, content: str) -> None:
 
 def main() -> None:
     for mode in ("light", "dark"):
-        write_svg(ASSETS / f"typing-tagline-{mode}.svg", build_typing_tagline(mode))
+        write_svg(ASSETS / f"header-title-{mode}.svg", build_header_title(mode))
         write_svg(ASSETS / f"stack-{mode}.svg", build_stack_icons(mode))
+    write_svg(ASSETS / "typing-tagline.svg", build_typing_tagline())
     write_svg(ROOT / "galaxy.svg", build_galaxy_bloomberg())
-    print("Generated clean typing taglines, 48-icon stack grids (Light/Dark), and galaxy.svg.")
+    print("Generated monospace header, terminal typing tagline, transparent 4-group stack icons, and 4:3 galaxy.")
 
 
 if __name__ == "__main__":
