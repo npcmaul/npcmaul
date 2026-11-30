@@ -41,8 +41,14 @@
       border: 1px solid var(--border);
       border-radius: 6px;
     }
-    p { margin: 0 0 14px; }
-    img { max-width: 100%; height: auto; display: block; }
+    p { margin: 0 0 16px; }
+    .full { width: 100%; height: auto; display: block; }
+    .two-col {
+      display: flex;
+      gap: 2%;
+      align-items: flex-start;
+    }
+    .two-col img { width: 49%; height: auto; display: block; }
   </style>
 </head>
 <body>
@@ -54,16 +60,18 @@
     </div>
   </div>
   <main class="readme">
-    <p><img data-svg="header-title" width="480" alt="npcmaul" /></p>
-    <p><img src="./assets/typing-tagline.svg" width="480" alt="Tagline" /></p>
-    <p><img data-svg="stack" width="480" alt="Tech Stack" /></p>
+    <p><img class="full" data-svg="header-title" alt="npcmaul" /></p>
+    <p><img class="full" src="./assets/typing-tagline.svg" alt="Tagline" /></p>
+    <p><img class="full" data-svg="stack" alt="Tech Stack" /></p>
     <p>
       <a href="https://github.com/npcmaul?tab=repositories" target="_blank" rel="noreferrer">
-        <img src="./galaxy.svg" width="480" alt="Galaxy" />
+        <img class="full" src="./galaxy.svg" alt="Galaxy" />
       </a>
     </p>
-    <p><img src="./assets/metrics/habits.svg" width="480" alt="Coding Habits" /></p>
-    <p><img src="./assets/metrics/leetcode.svg" width="480" alt="LeetCode" /></p>
+    <p class="two-col">
+      <img src="./assets/metrics/habits.svg" alt="Coding Habits" />
+      <img src="./assets/metrics/leetcode.svg" alt="LeetCode" />
+    </p>
   </main>
   <script>
     function setTheme(mode) {

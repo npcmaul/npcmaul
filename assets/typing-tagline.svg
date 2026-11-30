@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 30" width="480" height="30">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 38" width="900" height="38">
   <style>
     .tagline {
       font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 17px;
       font-weight: 600;
       fill: #FF9E00;
     }
     .prompt {
       font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
-      font-size: 12.5px;
+      font-size: 17px;
       font-weight: 700;
       fill: #00D084;
     }
@@ -22,35 +22,35 @@
     }
   </style>
 
-  <text x="2" y="20" class="prompt">&gt;_</text>
+  <text x="2" y="25" class="prompt">&gt;_</text>
 
   <clipPath id="type-clip">
-    <rect x="24" y="0" width="0" height="30">
+    <rect x="30" y="0" width="0" height="38">
       <animate attributeName="width"
-        values="0;438;438;0;0;348;348;0;0;448;448;0"
+        values="0;580;580;0;0;456;456;0;0;590;590;0"
         keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
         dur="13.5s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
-  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)">
+  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)">
     Building autonomous systems that scale human capability.
     <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.32;0.33;0.34;0.65;0.66;0.67;0.98;0.99;0.995;0.998;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)" opacity="0">
+  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)" opacity="0">
     AI Solution Architect &amp; Leverage Strategist.
     <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.33;0.34;0.66;0.67;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="24" y="20" class="tagline" clip-path="url(#type-clip)" opacity="0">
+  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)" opacity="0">
     Turning engineering complexity into compounding leverage.
     <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.33;0.66;0.67;0.68;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <rect x="24" y="8" width="6.5" height="15" rx="1" class="cursor">
+  <rect x="30" y="10" width="8" height="19" rx="1" class="cursor">
     <animate attributeName="x"
-      values="24;462;462;24;24;372;372;24;24;472;472;24"
+      values="30;612;612;30;30;488;488;30;30;622;622;30"
       keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
       dur="13.5s" repeatCount="indefinite"/>
   </rect>
