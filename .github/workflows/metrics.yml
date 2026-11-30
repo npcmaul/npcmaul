@@ -17,6 +17,12 @@ jobs:
   telemetry:
     runs-on: ubuntu-latest
     steps:
+      - name: Detect optional WakaTime key
+        id: config
+        env:
+          HAS_WAKATIME: ${{ secrets.WAKATIME_API_KEY != '' }}
+        run: echo "has_wakatime=${HAS_WAKATIME}" >> "$GITHUB_OUTPUT"
+
       - name: Generate Full-Year Calendar
         uses: lowlighter/metrics@latest
         with:
@@ -58,7 +64,7 @@ jobs:
           plugin_languages_analysis_timeout: 15
 
       - name: Generate WakaTime Telemetry
-        if: ${{ secrets.WAKATIME_API_KEY != '' }}
+        if: steps.config.outputs.has_wakatime == 'true'
         uses: lowlighter/metrics@latest
         with:
           filename: assets/metrics/wakatime.svg
