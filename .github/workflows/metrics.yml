@@ -31,6 +31,7 @@ jobs:
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update full-year calendar"
           user: npcmaul
+          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
           template: classic
           base: ""
           config_timezone: Asia/Jakarta
@@ -49,6 +50,7 @@ jobs:
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update in-depth languages"
           user: npcmaul
+          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
           template: classic
           base: ""
           config_timezone: Asia/Jakarta
@@ -72,6 +74,7 @@ jobs:
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update wakatime telemetry"
           user: npcmaul
+          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
           template: classic
           base: ""
           config_timezone: Asia/Jakarta
@@ -93,6 +96,7 @@ jobs:
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update leetcode telemetry"
           user: npcmaul
+          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
           template: classic
           base: ""
           config_timezone: Asia/Jakarta
@@ -108,6 +112,8 @@ jobs:
 
       - name: Checkout repository for Coding Habits sync
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -129,5 +135,6 @@ jobs:
             echo "No habits changes to commit."
           else
             git commit -m "chore(metrics): update coding habits"
+            git pull --rebase origin main
             git push
           fi
