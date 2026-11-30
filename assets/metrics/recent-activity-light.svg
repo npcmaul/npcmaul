@@ -48,7 +48,7 @@
     <circle cx="16" cy="16" r="3.8" fill="#38BDF8"/>
     <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#0F172A">Created branch main</text>
     <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#007AFF">npcmaul/npcmaul</text>
-    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#64748B">30m ago</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#64748B">32m ago</text>
   </g>
   <g transform="translate(42, 120)">
     <rect x="0" y="0" width="796" height="32" rx="10" fill="#FFFFFF" fill-opacity="0.86" stroke="#CBD5E1" stroke-opacity="0.78" stroke-width="0.8"/>

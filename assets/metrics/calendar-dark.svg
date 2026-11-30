@@ -41,7 +41,7 @@
   <g transform="translate(692, 28)">
     <rect x="0" y="0" width="146" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
     <circle cx="14" cy="12" r="3.2" fill="#34D399"/>
-    <text x="24" y="15.5" class="mono" font-size="10.2" fill="#94A3B8">95 contributions</text>
+    <text x="24" y="15.5" class="mono" font-size="10.2" fill="#94A3B8">96 contributions</text>
   </g>
   <text x="46.0" y="84" class="mono" font-size="9.5" fill="#94A3B8">Nov</text>
   <text x="121.0" y="84" class="mono" font-size="9.5" fill="#94A3B8">Jan</text>
@@ -214,8 +214,8 @@
   <rect x="361.0" y="182.0" width="11.5" height="11.5" rx="2.8" fill="#0284C7"/>
   <rect x="376.0" y="92.0" width="11.5" height="11.5" rx="2.8" fill="#0C4A6E"/>
   <rect x="376.0" y="107.0" width="11.5" height="11.5" rx="2.8" fill="#0C4A6E"/>
-  <rect x="376.0" y="122.0" width="11.5" height="11.5" rx="2.8" fill="#1E293B"/>
-  <rect x="376.0" y="137.0" width="11.5" height="11.5" rx="2.8" fill="#38BDF8"/>
+  <rect x="376.0" y="122.0" width="11.5" height="11.5" rx="2.8" fill="#0C4A6E"/>
+  <rect x="376.0" y="137.0" width="11.5" height="11.5" rx="2.8" fill="#0284C7"/>
   <rect x="376.0" y="152.0" width="11.5" height="11.5" rx="2.8" fill="#0C4A6E"/>
   <rect x="376.0" y="167.0" width="11.5" height="11.5" rx="2.8" fill="#1E293B"/>
   <rect x="376.0" y="182.0" width="11.5" height="11.5" rx="2.8" fill="#0C4A6E"/>
@@ -434,7 +434,7 @@
   <g transform="translate(42, 212)">
     <rect x="0" y="0" width="192" height="34" rx="11" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.9"/>
     <text x="12" y="13" class="mono" font-size="8.4" letter-spacing="0.8" fill="#94A3B8">TOTAL (1Y)</text>
-    <text x="12" y="27" class="sans" font-size="11.5" font-weight="600" fill="#F8FAFC">95 contributions</text>
+    <text x="12" y="27" class="sans" font-size="11.5" font-weight="600" fill="#F8FAFC">96 contributions</text>
   </g>
   <g transform="translate(243, 212)">
     <rect x="0" y="0" width="192" height="34" rx="11" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.9"/>
@@ -444,7 +444,7 @@
   <g transform="translate(444, 212)">
     <rect x="0" y="0" width="192" height="34" rx="11" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.9"/>
     <text x="12" y="13" class="mono" font-size="8.4" letter-spacing="0.8" fill="#94A3B8">BEST STREAK</text>
-    <text x="12" y="27" class="sans" font-size="11.5" font-weight="600" fill="#F8FAFC">3 days</text>
+    <text x="12" y="27" class="sans" font-size="11.5" font-weight="600" fill="#F8FAFC">6 days</text>
   </g>
   <g transform="translate(645, 212)">
     <rect x="0" y="0" width="192" height="34" rx="11" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.9"/>
