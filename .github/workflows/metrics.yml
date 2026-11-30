@@ -17,77 +17,6 @@ jobs:
   telemetry:
     runs-on: ubuntu-latest
     steps:
-      - name: Detect optional WakaTime key
-        id: config
-        env:
-          HAS_WAKATIME: ${{ secrets.WAKATIME_API_KEY != '' }}
-        run: echo "has_wakatime=${HAS_WAKATIME}" >> "$GITHUB_OUTPUT"
-
-      - name: Generate Full-Year Calendar
-        uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics/calendar.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update full-year calendar"
-          user: npcmaul
-          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-      - name: Generate In-Depth Languages Analysis
-        uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics/languages-indepth.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update in-depth languages"
-          user: npcmaul
-          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_languages: yes
-          plugin_languages_indepth: yes
-          plugin_languages_sections: most-used
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 8
-          plugin_languages_analysis_timeout: 15
-
-      - name: Generate WakaTime Telemetry
-        if: steps.config.outputs.has_wakatime == 'true'
-        uses: lowlighter/metrics@latest
-        with:
-          filename: assets/metrics/wakatime.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update wakatime telemetry"
-          user: npcmaul
-          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_wakatime: yes
-          plugin_wakatime_token: ${{ secrets.WAKATIME_API_KEY }}
-          plugin_wakatime_sections: time, projects, languages, editors, os
-          plugin_wakatime_days: 7
-          plugin_wakatime_limit: 6
-
       - name: Generate LeetCode Telemetry
         uses: lowlighter/metrics@latest
         with:
@@ -96,7 +25,6 @@ jobs:
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update leetcode telemetry"
           user: npcmaul
-          commits_authoring: npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com
           template: classic
           base: ""
           config_timezone: Asia/Jakarta
@@ -130,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/metrics/habits.svg assets/metrics/wakatime.svg
+          git add assets/metrics/habits.svg
           if git diff --cached --quiet; then
             echo "No habits changes to commit."
           else

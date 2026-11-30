@@ -1,51 +1,31 @@
-<div align="center">
-  <img src="./assets/header-finance.svg" width="100%" alt="npcmaul - AI Solution Architect &amp; Leverage Strategist" />
+<p><strong>npcmaul</strong></p>
 
-  <img src="./assets/typing-tagline.svg" width="540" alt="Building autonomous systems that scale human capability." />
-</div>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/typing-tagline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/typing-tagline-light.svg" />
+    <img src="./assets/typing-tagline-light.svg" width="540" alt="AI Solution Architect &amp; Leverage Strategist" />
+  </picture>
+</p>
 
----
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img src="./assets/stack-light.svg" width="548" alt="Tech Stack" />
+  </picture>
+</p>
 
-<p align="center">
+<p>
   <a href="https://github.com/npcmaul?tab=repositories">
     <img src="./galaxy.svg" width="100%" alt="npcmaul Cosmic Telemetry Galaxy" />
   </a>
 </p>
 
----
-
-<p align="center">
-  <img src="./assets/metrics/calendar.svg" width="100%" alt="Full-Year Contributions Calendar" />
+<p>
+  <img src="./assets/metrics/habits.svg" width="480" alt="Coding Habits" />
 </p>
 
----
-
-
-<p align="center">
-  <img src="./assets/metrics/languages-indepth.svg" width="100%" alt="In-Depth Languages Analysis" />
-</p>
-
----
-
-
-<p align="center">
-  <img src="./assets/metrics/habits.svg" width="100%" alt="Coding Habits and Activity" />
-</p>
-
----
-
-<p align="center">
-  <img src="./assets/metrics/wakatime.svg" width="100%" alt="WakaTime Telemetry" />
-</p>
-
----
-
-<p align="center">
-  <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Telemetry" />
-</p>
-
----
-
-<p align="center">
-  <img src="./assets/footer-terminal.svg" width="100%" alt="npcmaul terminal footer" />
+<p>
+  <img src="./assets/metrics/leetcode.svg" width="480" alt="LeetCode Statistics" />
 </p>

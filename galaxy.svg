@@ -57,7 +57,6 @@
   <g clip-path="url(#cardClip)">
     <rect width="900" height="440" fill="url(#spaceBg)" />
 
-    <!-- Subtle Terminal Grid -->
     <g stroke="#1E293B" stroke-width="0.5" opacity="0.35">
       <line x1="0" y1="110" x2="900" y2="110" />
       <line x1="0" y1="220" x2="900" y2="220" />
@@ -67,7 +66,6 @@
       <line x1="675" y1="0" x2="675" y2="440" />
     </g>
 
-    <!-- Twinkling Background Stars -->
     <g fill="#E2E8F0">
       <circle cx="68" cy="56" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite" /></circle>
       <circle cx="155" cy="84" r="1" opacity="0.5" />
@@ -86,7 +84,6 @@
       <circle cx="836" cy="322" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.9s" repeatCount="indefinite" /></circle>
     </g>
 
-    <!-- Shooting Ticker Pulses -->
     <g stroke-linecap="round">
       <line x1="0" y1="0" x2="48" y2="16" stroke="#00D084" stroke-width="1.5" opacity="0">
         <animateMotion path="M 90,55 L 440,175" dur="5.5s" repeatCount="indefinite" />
@@ -98,7 +95,6 @@
       </line>
     </g>
 
-    <!-- 3D Tilted Whirling Galaxy Disk -->
     <g transform="translate(450, 224) scale(1, 0.48)">
       <ellipse cx="0" cy="0" rx="340" ry="310" fill="url(#nebulaAmber)" filter="url(#softNebula)" />
       <ellipse cx="30" cy="-15" rx="270" ry="245" fill="url(#nebulaEmerald)" filter="url(#softNebula)" />
@@ -134,9 +130,7 @@
       <circle cx="0" cy="0" r="16" fill="#FFFFFF" filter="url(#starGlow)" />
     </g>
 
-    <!-- Orbiting Repositories & Systems -->
     <g transform="translate(450, 224)" font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700">
-      <!-- Core Hub -->
       <g>
         <circle r="18" fill="none" stroke="#FF9E00" stroke-width="1.2">
           <animate attributeName="r" values="12;24;12" dur="2.8s" repeatCount="indefinite" />
@@ -147,7 +141,6 @@
         <text x="0" y="-17" text-anchor="middle" fill="#FF9E00">@npcmaul</text>
       </g>
 
-      <!-- Inner Orbit 1 -->
       <g>
         <animateMotion path="M 140,0 A 140,67 0 1,1 -140,0 A 140,67 0 1,1 140,0" dur="20s" repeatCount="indefinite" />
         <circle r="11" fill="#00D084" fill-opacity="0.25" />
@@ -156,7 +149,6 @@
         <text x="0" y="-12" text-anchor="middle" fill="#6EE7B7">thesis-companion</text>
       </g>
 
-      <!-- Inner Orbit 2 -->
       <g>
         <animateMotion path="M -140,0 A 140,67 0 1,1 140,0 A 140,67 0 1,1 -140,0" dur="20s" repeatCount="indefinite" />
         <circle r="11" fill="#FF9E00" fill-opacity="0.25" />
@@ -165,7 +157,6 @@
         <text x="0" y="-12" text-anchor="middle" fill="#FDE68A">dotfiles</text>
       </g>
 
-      <!-- Mid Orbit 3 -->
       <g>
         <animateMotion path="M 0,-108 A 225,108 0 1,1 0,108 A 225,108 0 1,1 0,-108" dur="28s" repeatCount="indefinite" />
         <circle r="10" fill="#38BDF8" fill-opacity="0.25" />
@@ -174,7 +165,6 @@
         <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">AI_Powered_Resume</text>
       </g>
 
-      <!-- Mid Orbit 4 -->
       <g>
         <animateMotion path="M 0,108 A 225,108 0 1,1 0,-108 A 225,108 0 1,1 0,108" dur="28s" repeatCount="indefinite" />
         <circle r="10" fill="#00D084" fill-opacity="0.25" />
@@ -183,7 +173,6 @@
         <text x="0" y="-11" text-anchor="middle" fill="#A7F3D0">Agentic-Systems</text>
       </g>
 
-      <!-- Outer Orbit 5 -->
       <g>
         <animateMotion path="M 223,-107 A 315,151 0 1,1 -223,107 A 315,151 0 1,1 223,-107" dur="38s" repeatCount="indefinite" />
         <circle r="9" fill="#FF9E00" fill-opacity="0.22" />
@@ -192,7 +181,6 @@
         <text x="0" y="-11" text-anchor="middle" fill="#FDE68A">Simple_Porto_Web</text>
       </g>
 
-      <!-- Outer Orbit 6 -->
       <g>
         <animateMotion path="M -223,107 A 315,151 0 1,1 223,-107 A 315,151 0 1,1 -223,107" dur="38s" repeatCount="indefinite" />
         <circle r="9" fill="#38BDF8" fill-opacity="0.22" />
@@ -201,7 +189,6 @@
         <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">College_Workshop</text>
       </g>
 
-      <!-- Outer Orbit 7 -->
       <g>
         <animateMotion path="M -223,-107 A 315,151 0 1,1 223,107 A 315,151 0 1,1 -223,-107" dur="38s" repeatCount="indefinite" />
         <circle r="8.5" fill="#00D084" fill-opacity="0.22" />
@@ -210,7 +197,6 @@
         <text x="0" y="-11" text-anchor="middle" fill="#6EE7B7">Nix-Omarchy</text>
       </g>
 
-      <!-- Outer Orbit 8 -->
       <g>
         <animateMotion path="M 223,107 A 315,151 0 1,1 -223,-107 A 315,151 0 1,1 223,107" dur="38s" repeatCount="indefinite" />
         <circle r="8.5" fill="#FBBF24" fill-opacity="0.22" />
@@ -220,7 +206,6 @@
       </g>
     </g>
 
-    <!-- Bloomberg Terminal HUD -->
     <g font-family="ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace" font-size="11" letter-spacing="1.2">
       <circle cx="24" cy="26" r="4" fill="#00D084">
         <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />

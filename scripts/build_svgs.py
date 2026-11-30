@@ -1,161 +1,36 @@
 #!/usr/bin/env python3
-"""Generate Bloomberg Terminal finance-themed header, typing tagline, 3D galaxy, and footer SVGs."""
+"""Generate clean typing taglines, stack icon grid (no text/badges), and Bloomberg 3D galaxy."""
 
 from __future__ import annotations
 
+from html import escape
+import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+ICONS_PATH = Path(__file__).resolve().parent / "icons_data.json"
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace"
 
 
-def build_header_finance() -> str:
-    # Realistic OHLC-style candlestick geometry across the right/bottom canvas
-    # (x, wick_top, wick_bot, body_top, body_h, is_bull)
-    candles = [
-        (430, 148, 188, 158, 22, True),
-        (452, 138, 178, 146, 20, True),
-        (474, 142, 182, 150, 18, False),
-        (496, 128, 172, 138, 24, True),
-        (518, 118, 162, 126, 22, True),
-        (540, 124, 168, 132, 20, False),
-        (562, 108, 154, 116, 26, True),
-        (584, 96, 144, 106, 24, True),
-        (606, 102, 146, 110, 18, False),
-        (628, 86, 134, 94, 28, True),
-        (650, 74, 122, 84, 24, True),
-        (672, 82, 126, 90, 20, False),
-        (694, 66, 114, 74, 26, True),
-        (716, 56, 104, 64, 24, True),
-        (738, 62, 108, 70, 18, False),
-        (760, 48, 96, 56, 26, True),
-        (782, 42, 88, 48, 24, True),
-        (804, 34, 82, 42, 22, True),
-    ]
+def build_typing_tagline(mode: str) -> str:
+    """Transparent 14px typing quote matching GitHub default text colors."""
+    ink = "#1f2328" if mode == "light" else "#e6edf3"
+    caret = "#0969da" if mode == "light" else "#58a6ff"
 
-    candle_elems = []
-    for x, wt, wb, bt, bh, bull in candles:
-        col = "#00D084" if bull else "#F43F5E"
-        op = "0.78" if bull else "0.66"
-        candle_elems.append(
-            f'    <line x1="{x + 5}" y1="{wt}" x2="{x + 5}" y2="{wb}" stroke="{col}" stroke-width="1.3" stroke-opacity="0.55"/>\n'
-            f'    <rect x="{x}" y="{bt}" width="10" height="{bh}" rx="1.5" fill="{col}" fill-opacity="{op}"/>'
-        )
-
-    grid_lines = []
-    for gy in (52, 92, 132, 172):
-        grid_lines.append(
-            f'    <line x1="0" y1="{gy}" x2="854" y2="{gy}" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.65"/>'
-        )
-    for gx in (180, 360, 540, 720):
-        grid_lines.append(
-            f'    <line x1="{gx}" y1="30" x2="{gx}" y2="220" stroke="#1E293B" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.5"/>'
-        )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 220" width="100%">
-  <defs>
-    <linearGradient id="bbgBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05070B"/>
-      <stop offset="55%" stop-color="#0B111A"/>
-      <stop offset="100%" stop-color="#070B12"/>
-    </linearGradient>
-    <linearGradient id="candleArea" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#00D084" stop-opacity="0.28"/>
-      <stop offset="55%" stop-color="#FF9E00" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#05070B" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="trendLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF9E00" stop-opacity="0.35"/>
-      <stop offset="55%" stop-color="#FF9E00" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#00D084" stop-opacity="1"/>
-    </linearGradient>
-    <linearGradient id="leftScrim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#05070B" stop-opacity="0.96"/>
-      <stop offset="56%" stop-color="#070B12" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#070B12" stop-opacity="0.18"/>
-    </linearGradient>
-    <clipPath id="termClip">
-      <rect x="1" y="1" width="852" height="218" rx="10"/>
-    </clipPath>
-  </defs>
-
-  <style>
-    .sans {{ font-family: {FONT_SANS}; }}
-    .mono {{ font-family: {FONT_MONO}; }}
-    @keyframes blink {{
-      0%, 49% {{ opacity: 1; }}
-      50%, 100% {{ opacity: 0.2; }}
-    }}
-    .live-dot {{ animation: blink 1.6s ease-in-out infinite; }}
-  </style>
-
-  <g clip-path="url(#termClip)">
-    <rect width="854" height="220" fill="url(#bbgBg)"/>
-
-    <!-- Terminal Grid -->
-{chr(10).join(grid_lines)}
-
-    <!-- Gradient Candlestick Area & Trendline -->
-    <path d="M 380,196 L 435,172 L 457,158 L 479,162 L 501,148 L 523,136 L 545,144 L 567,126 L 589,114 L 611,120 L 633,102 L 655,92 L 677,98 L 699,82 L 721,72 L 743,78 L 765,64 L 787,56 L 809,48 L 854,40 L 854,220 L 380,220 Z" fill="url(#candleArea)"/>
-
-    <!-- Candlesticks -->
-{chr(10).join(candle_elems)}
-
-    <!-- Glowing Moving Average Curve -->
-    <path d="M 360,188 C 440,178 495,150 565,132 C 640,112 710,74 845,42" fill="none" stroke="url(#trendLine)" stroke-width="2.2" stroke-linecap="round"/>
-
-    <!-- Readability Scrim on Left -->
-    <rect x="0" y="30" width="854" height="190" fill="url(#leftScrim)"/>
-
-    <!-- Bloomberg Coding Terminal Top Bar -->
-    <rect x="0" y="0" width="854" height="30" fill="#0D131D"/>
-    <line x1="0" y1="30" x2="854" y2="30" stroke="#1E293B" stroke-width="1"/>
-    <circle cx="18" cy="15" r="4" fill="#F43F5E"/>
-    <circle cx="33" cy="15" r="4" fill="#FF9E00"/>
-    <circle cx="48" cy="15" r="4" fill="#00D084"/>
-    <text x="68" y="19" class="mono" font-size="11" font-weight="700" fill="#FF9E00">BBG://NPCMAUL.SYS</text>
-    <text x="225" y="19" class="mono" font-size="10.5" fill="#64748B">|  TRILLIONZ · ID  |  AGENTIC SYSTEMS</text>
-
-    <circle cx="722" cy="15" r="3.5" fill="#00D084" class="live-dot"/>
-    <text x="732" y="19" class="mono" font-size="10.5" font-weight="700" fill="#00D084">LEVERAGE ▲ LIVE</text>
-
-    <!-- Main Identity & Terminal Command -->
-    <text x="28" y="92" class="sans" font-size="44" font-weight="800" letter-spacing="-1" fill="#F8FAFC">npcmaul</text>
-    <rect x="218" y="64" width="128" height="22" rx="4" fill="#FF9E00" fill-opacity="0.14" stroke="#FF9E00" stroke-opacity="0.45" stroke-width="0.9"/>
-    <text x="282" y="79" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#FF9E00">maulanabdulaziz</text>
-
-    <text x="28" y="124" class="mono" font-size="14.5" font-weight="700" fill="#FF9E00">AI Solution Architect &amp; Leverage Strategist</text>
-    <text x="28" y="156" class="mono" font-size="12.5" fill="#CBD5E1"><tspan fill="#00D084">$ </tspan>architect --systems autonomous --scale capability</text>
-    <text x="28" y="188" class="mono" font-size="10.5" fill="#64748B">INDEX: AI_ARCHITECTURE +94.2%   AGENTIC_WORKFLOWS +88.7%   SYSTEM_LEVERAGE ▲</text>
-  </g>
-
-  <rect x="1" y="1" width="852" height="218" rx="10" fill="none" stroke="#1E293B" stroke-width="1.2"/>
-</svg>
-"""
-
-
-def build_typing_tagline() -> str:
-    # Smooth typing clip + synchronized cursor tracking text width
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 34" width="540" height="34">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 28" width="540" height="28">
   <style>
     .tagline {{
-      font-family: {FONT_MONO};
-      font-size: 13px;
-      font-weight: 600;
-      fill: #FF9E00;
-    }}
-    .prompt {{
-      font-family: {FONT_MONO};
-      font-size: 13px;
-      font-weight: 700;
-      fill: #00D084;
+      font-family: {FONT_SANS};
+      font-size: 14px;
+      font-weight: 400;
+      fill: {ink};
     }}
     .cursor {{
-      fill: #00D084;
+      fill: {caret};
       animation: blink 0.9s step-end infinite;
     }}
     @keyframes blink {{
@@ -164,35 +39,33 @@ def build_typing_tagline() -> str:
     }}
   </style>
 
-  <text x="14" y="22" class="prompt">&gt;_</text>
-
-  <clipPath id="type-clip">
-    <rect x="38" y="0" width="0" height="34">
+  <clipPath id="type-clip-{mode}">
+    <rect x="2" y="0" width="0" height="28">
       <animate attributeName="width"
-        values="0;456;456;0;0;360;360;0;0;468;468;0"
+        values="0;305;305;0;0;375;375;0;0;390;390;0"
         keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
         dur="13.5s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
-  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)">
-    Building autonomous systems that scale human capability.
+  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})">
+    AI Solution Architect &amp; Leverage Strategist.
     <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.32;0.33;0.34;0.65;0.66;0.67;0.98;0.99;0.995;0.998;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)" opacity="0">
-    AI Solution Architect &amp; Leverage Strategist.
+  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})" opacity="0">
+    Building autonomous systems that scale human capability.
     <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.33;0.34;0.66;0.67;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)" opacity="0">
+  <text x="2" y="19" class="tagline" clip-path="url(#type-clip-{mode})" opacity="0">
     Turning engineering complexity into compounding leverage.
     <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.33;0.66;0.67;0.68;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <rect x="38" y="9" width="7" height="16" rx="1" class="cursor">
+  <rect x="2" y="6" width="2" height="15" rx="1" class="cursor">
     <animate attributeName="x"
-      values="38;494;494;38;38;398;398;38;38;506;506;38"
+      values="2;307;307;2;2;377;377;2;2;392;392;2"
       keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
       dur="13.5s" repeatCount="indefinite"/>
   </rect>
@@ -200,8 +73,155 @@ def build_typing_tagline() -> str:
 """
 
 
+def build_stack_icons(mode: str) -> str:
+    """Clean 12x4 uniform icon tile grid without outer frame, text labels, or badges."""
+    paths = json.loads(ICONS_PATH.read_text(encoding="utf-8"))
+
+    tile_fill = "#f6f8fa" if mode == "light" else "#161b22"
+    tile_stroke = "#d0d7de" if mode == "light" else "#30363d"
+
+    # Custom lightweight vector marks (24x24 viewBox) for tools absent from Simple Icons CDN
+    custom_marks: dict[str, str] = {
+        "matplotlib": (
+            '<circle cx="12" cy="12" r="9" fill="none" stroke="CURRENT" stroke-width="1.6"/>'
+            '<circle cx="12" cy="12" r="4.5" fill="none" stroke="CURRENT" stroke-width="1.2" opacity="0.65"/>'
+            '<path d="M12 12 L19 7 A9 9 0 0 1 20 15 Z" fill="CURRENT" opacity="0.85"/>'
+            '<path d="M12 12 L6 18 A9 9 0 0 1 4 9 Z" fill="CURRENT" opacity="0.5"/>'
+        ),
+        "seaborn": (
+            '<circle cx="7" cy="15" r="3.5" fill="CURRENT" opacity="0.45"/>'
+            '<circle cx="12" cy="11" r="4.2" fill="CURRENT" opacity="0.72"/>'
+            '<circle cx="17" cy="8" r="3" fill="CURRENT"/>'
+        ),
+        "zustand": (
+            '<circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<circle cx="16.5" cy="7.5" r="2.6" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<circle cx="12" cy="13.5" r="6" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<circle cx="10" cy="12.5" r="0.9" fill="CURRENT"/>'
+            '<circle cx="14" cy="12.5" r="0.9" fill="CURRENT"/>'
+            '<path d="M10.5 15.5 Q12 16.8 13.5 15.5" fill="none" stroke="CURRENT" stroke-width="1.5" stroke-linecap="round"/>'
+        ),
+        "antigravity": (
+            '<path d="M12 3 L19 19 L15 19 L12 12 L9 19 L5 19 Z" fill="CURRENT"/>'
+            '<ellipse cx="12" cy="14" rx="8.5" ry="2.6" fill="none" stroke="CURRENT" stroke-width="1.5" transform="rotate(-14 12 14)"/>'
+        ),
+        "opencode": (
+            '<rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<path d="M9 9.5 L6.5 12 L9 14.5 M15 9.5 L17.5 12 L15 14.5 M13 8.5 L11 15.5" fill="none" stroke="CURRENT" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+        ),
+        "omarchy": (
+            '<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<circle cx="12" cy="12" r="3.4" fill="CURRENT"/>'
+        ),
+        "mypy": (
+            '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<path d="M6.5 15 V9.5 L9.5 13 L12.5 9.5 V15 M15 10.5 L17.5 15 M17.5 10.5 L15 15" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        ),
+        "hypothesis": (
+            '<path d="M12 4 V20 M12 10 C8 6 4 7 5 11 C6 13 10 12 12 11 M12 10 C16 6 20 7 19 11 C18 13 14 12 12 11 M12 14 C9 12 6 14 7 16.5 C8 18 10.5 16.5 12 15 M12 14 C15 12 18 14 17 16.5 C16 18 13.5 16.5 12 15" fill="none" stroke="CURRENT" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        ),
+        "gitleaks": (
+            '<path d="M12 3 L19 6 V11.5 C19 16 16 19.2 12 21 C8 19.2 5 16 5 11.5 V6 Z" fill="none" stroke="CURRENT" stroke-width="1.8"/>'
+            '<circle cx="12" cy="10.5" r="2.2" fill="CURRENT"/>'
+            '<path d="M12 12.7 V16" stroke="CURRENT" stroke-width="1.8" stroke-linecap="round"/>'
+        ),
+    }
+
+    # (label, key_or_custom, light_color, dark_color) - exactly 48 items (12 cols x 4 rows)
+    items = [
+        ("Python", "python", "#3776AB", "#4B8BBE"),
+        ("TypeScript", "typescript", "#3178C6", "#3B82F6"),
+        ("JavaScript", "javascript", "#CA8A04", "#F7DF1E"),
+        ("C++", "cplusplus", "#00599C", "#38BDF8"),
+        ("C", "c", "#5C6BC0", "#93C5FD"),
+        ("Java", "openjdk", "#EA580C", "#FB923C"),
+        ("Nix", "nixos", "#5277C3", "#7EBAAE"),
+        ("HTML5", "html5", "#E34F26", "#F97316"),
+        ("CSS3", "css", "#1572B6", "#38BDF8"),
+        ("Bash", "gnubash", "#3F8E1E", "#4EAA25"),
+        ("Jupyter Notebook", "jupyter", "#F37626", "#FB923C"),
+        ("Google Colab", "googlecolab", "#D97706", "#F9AB00"),
+
+        ("NumPy", "numpy", "#0284C7", "#4DABCF"),
+        ("Pandas", "pandas", "#150458", "#818CF8"),
+        ("scikit-learn", "scikitlearn", "#EA580C", "#F7931E"),
+        ("Matplotlib", "matplotlib", "#11557C", "#38BDF8"),
+        ("Seaborn", "seaborn", "#4C72B0", "#60A5FA"),
+        ("DuckDB", "duckdb", "#CA8A04", "#FFF000"),
+        ("Polars", "polars", "#CD792C", "#F59E0B"),
+        ("SQLite", "sqlite", "#003B57", "#38BDF8"),
+        ("Hugging Face", "huggingface", "#D97706", "#FFD21E"),
+        ("React", "react", "#0284C7", "#61DAFB"),
+        ("React Router", "reactrouter", "#CA4245", "#F43F5E"),
+        ("Vite", "vite", "#646CFF", "#818CF8"),
+
+        ("Tailwind CSS", "tailwindcss", "#0891B2", "#38BDF8"),
+        ("Zustand", "zustand", "#B45309", "#F59E0B"),
+        ("Node.js", "nodedotjs", "#4D8B3E", "#5FA04E"),
+        ("Flask", "flask", "#1F2328", "#E6EDF3"),
+        ("OpenAI / Codex", "openai", "#10A37F", "#34D399"),
+        ("Google Gemini", "googlegemini", "#4285F4", "#60A5FA"),
+        ("Claude / Anthropic", "anthropic", "#C26040", "#D97757"),
+        ("Antigravity", "antigravity", "#2563EB", "#60A5FA"),
+        ("OpenCode", "opencode", "#059669", "#34D399"),
+        ("GitHub Copilot", "githubcopilot", "#1F2328", "#E6EDF3"),
+        ("Git", "git", "#F05032", "#F87171"),
+        ("GitHub Actions", "githubactions", "#2088FF", "#60A5FA"),
+
+        ("Docker", "docker", "#2496ED", "#38BDF8"),
+        ("Arch Linux", "archlinux", "#1793D1", "#38BDF8"),
+        ("Omarchy", "omarchy", "#0284C7", "#38BDF8"),
+        ("tmux", "tmux", "#15803D", "#22C55E"),
+        ("Arduino / ESP32", "arduino", "#00878F", "#2DD4BF"),
+        ("Ruff", "ruff", "#65A30D", "#D7FF64"),
+        ("Mypy", "mypy", "#2B7BBA", "#60A5FA"),
+        ("Pytest", "pytest", "#0A9EDC", "#38BDF8"),
+        ("Hypothesis", "hypothesis", "#DB2777", "#F472B6"),
+        ("Gitleaks", "gitleaks", "#DC2626", "#F87171"),
+        ("Excalidraw", "excalidraw", "#6965DB", "#818CF8"),
+        ("Obsidian", "obsidian", "#7C3AED", "#A78BFA"),
+    ]
+
+    cols = 12
+    tile = 38
+    gap = 8
+    pad = 2
+    rows = (len(items) + cols - 1) // cols
+    w = pad * 2 + cols * tile + (cols - 1) * gap
+    h = pad * 2 + rows * tile + (rows - 1) * gap
+
+    tiles_svg: list[str] = []
+    for idx, (label, slug, col_l, col_d) in enumerate(items):
+        r = idx // cols
+        c = idx % cols
+        x = pad + c * (tile + gap)
+        y = pad + r * (tile + gap)
+        color = col_l if mode == "light" else col_d
+
+        if slug in paths:
+            inner = f'<path d="{paths[slug]}" fill="{color}"/>'
+        else:
+            inner = custom_marks[slug].replace("CURRENT", color)
+
+        # 24x24 icon scaled to 20x20 centered inside 38x38 tile -> offset +9, scale 20/24 = 0.8333
+        tiles_svg.append(
+            f'  <g transform="translate({x}, {y})">\n'
+            f'    <title>{escape(label)}</title>\n'
+            f'    <rect x="0" y="0" width="{tile}" height="{tile}" rx="9" fill="{tile_fill}" stroke="{tile_stroke}" stroke-width="1"/>\n'
+            f'    <g transform="translate(9, 9) scale(0.833333)">{inner}</g>\n'
+            f'  </g>'
+        )
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" fill="none" role="img" aria-label="Tech Stack Icons">\n'
+        f'  <title>Tech Stack</title>\n'
+        + "\n".join(tiles_svg)
+        + "\n</svg>\n"
+    )
+
+
 def build_galaxy_bloomberg() -> str:
-    # Adapted directly from morgan-mordata/galaxy.svg 3D whirling galaxy with Bloomberg Terminal palette
+    """3D whirling galaxy adapted from morgan-mordata with Bloomberg Terminal palette."""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" height="100%">
   <defs>
     <radialGradient id="spaceBg" cx="50%" cy="50%" r="72%">
@@ -261,7 +281,6 @@ def build_galaxy_bloomberg() -> str:
   <g clip-path="url(#cardClip)">
     <rect width="900" height="440" fill="url(#spaceBg)" />
 
-    <!-- Subtle Terminal Grid -->
     <g stroke="#1E293B" stroke-width="0.5" opacity="0.35">
       <line x1="0" y1="110" x2="900" y2="110" />
       <line x1="0" y1="220" x2="900" y2="220" />
@@ -271,7 +290,6 @@ def build_galaxy_bloomberg() -> str:
       <line x1="675" y1="0" x2="675" y2="440" />
     </g>
 
-    <!-- Twinkling Background Stars -->
     <g fill="#E2E8F0">
       <circle cx="68" cy="56" r="1.2" opacity="0.7"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.1s" repeatCount="indefinite" /></circle>
       <circle cx="155" cy="84" r="1" opacity="0.5" />
@@ -290,7 +308,6 @@ def build_galaxy_bloomberg() -> str:
       <circle cx="836" cy="322" r="1.4" opacity="0.8"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.9s" repeatCount="indefinite" /></circle>
     </g>
 
-    <!-- Shooting Ticker Pulses -->
     <g stroke-linecap="round">
       <line x1="0" y1="0" x2="48" y2="16" stroke="#00D084" stroke-width="1.5" opacity="0">
         <animateMotion path="M 90,55 L 440,175" dur="5.5s" repeatCount="indefinite" />
@@ -302,7 +319,6 @@ def build_galaxy_bloomberg() -> str:
       </line>
     </g>
 
-    <!-- 3D Tilted Whirling Galaxy Disk -->
     <g transform="translate(450, 224) scale(1, 0.48)">
       <ellipse cx="0" cy="0" rx="340" ry="310" fill="url(#nebulaAmber)" filter="url(#softNebula)" />
       <ellipse cx="30" cy="-15" rx="270" ry="245" fill="url(#nebulaEmerald)" filter="url(#softNebula)" />
@@ -338,9 +354,7 @@ def build_galaxy_bloomberg() -> str:
       <circle cx="0" cy="0" r="16" fill="#FFFFFF" filter="url(#starGlow)" />
     </g>
 
-    <!-- Orbiting Repositories & Systems -->
     <g transform="translate(450, 224)" font-family="{FONT_MONO}" font-size="11" font-weight="700">
-      <!-- Core Hub -->
       <g>
         <circle r="18" fill="none" stroke="#FF9E00" stroke-width="1.2">
           <animate attributeName="r" values="12;24;12" dur="2.8s" repeatCount="indefinite" />
@@ -351,7 +365,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-17" text-anchor="middle" fill="#FF9E00">@npcmaul</text>
       </g>
 
-      <!-- Inner Orbit 1 -->
       <g>
         <animateMotion path="M 140,0 A 140,67 0 1,1 -140,0 A 140,67 0 1,1 140,0" dur="20s" repeatCount="indefinite" />
         <circle r="11" fill="#00D084" fill-opacity="0.25" />
@@ -360,7 +373,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-12" text-anchor="middle" fill="#6EE7B7">thesis-companion</text>
       </g>
 
-      <!-- Inner Orbit 2 -->
       <g>
         <animateMotion path="M -140,0 A 140,67 0 1,1 140,0 A 140,67 0 1,1 -140,0" dur="20s" repeatCount="indefinite" />
         <circle r="11" fill="#FF9E00" fill-opacity="0.25" />
@@ -369,7 +381,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-12" text-anchor="middle" fill="#FDE68A">dotfiles</text>
       </g>
 
-      <!-- Mid Orbit 3 -->
       <g>
         <animateMotion path="M 0,-108 A 225,108 0 1,1 0,108 A 225,108 0 1,1 0,-108" dur="28s" repeatCount="indefinite" />
         <circle r="10" fill="#38BDF8" fill-opacity="0.25" />
@@ -378,7 +389,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">AI_Powered_Resume</text>
       </g>
 
-      <!-- Mid Orbit 4 -->
       <g>
         <animateMotion path="M 0,108 A 225,108 0 1,1 0,-108 A 225,108 0 1,1 0,108" dur="28s" repeatCount="indefinite" />
         <circle r="10" fill="#00D084" fill-opacity="0.25" />
@@ -387,7 +397,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-11" text-anchor="middle" fill="#A7F3D0">Agentic-Systems</text>
       </g>
 
-      <!-- Outer Orbit 5 -->
       <g>
         <animateMotion path="M 223,-107 A 315,151 0 1,1 -223,107 A 315,151 0 1,1 223,-107" dur="38s" repeatCount="indefinite" />
         <circle r="9" fill="#FF9E00" fill-opacity="0.22" />
@@ -396,7 +405,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-11" text-anchor="middle" fill="#FDE68A">Simple_Porto_Web</text>
       </g>
 
-      <!-- Outer Orbit 6 -->
       <g>
         <animateMotion path="M -223,107 A 315,151 0 1,1 223,-107 A 315,151 0 1,1 -223,107" dur="38s" repeatCount="indefinite" />
         <circle r="9" fill="#38BDF8" fill-opacity="0.22" />
@@ -405,7 +413,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-11" text-anchor="middle" fill="#BAE6FD">College_Workshop</text>
       </g>
 
-      <!-- Outer Orbit 7 -->
       <g>
         <animateMotion path="M -223,-107 A 315,151 0 1,1 223,107 A 315,151 0 1,1 -223,-107" dur="38s" repeatCount="indefinite" />
         <circle r="8.5" fill="#00D084" fill-opacity="0.22" />
@@ -414,7 +421,6 @@ def build_galaxy_bloomberg() -> str:
         <text x="0" y="-11" text-anchor="middle" fill="#6EE7B7">Nix-Omarchy</text>
       </g>
 
-      <!-- Outer Orbit 8 -->
       <g>
         <animateMotion path="M 223,107 A 315,151 0 1,1 -223,-107 A 315,151 0 1,1 223,107" dur="38s" repeatCount="indefinite" />
         <circle r="8.5" fill="#FBBF24" fill-opacity="0.22" />
@@ -424,7 +430,6 @@ def build_galaxy_bloomberg() -> str:
       </g>
     </g>
 
-    <!-- Bloomberg Terminal HUD -->
     <g font-family="{FONT_MONO}" font-size="11" letter-spacing="1.2">
       <circle cx="24" cy="26" r="4" fill="#00D084">
         <animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite" />
@@ -441,28 +446,6 @@ def build_galaxy_bloomberg() -> str:
 """
 
 
-def build_footer_terminal() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 72" width="100%">
-  <defs>
-    <linearGradient id="footBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#05070B"/>
-      <stop offset="50%" stop-color="#0B111A"/>
-      <stop offset="100%" stop-color="#05070B"/>
-    </linearGradient>
-    <linearGradient id="footLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF9E00" stop-opacity="0.1"/>
-      <stop offset="50%" stop-color="#FF9E00" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#00D084" stop-opacity="0.85"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="852" height="70" rx="8" fill="url(#footBg)" stroke="#1E293B" stroke-width="1"/>
-  <path d="M 18,46 C 160,44 280,26 420,34 C 560,42 680,20 836,16" fill="none" stroke="url(#footLine)" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="24" y="28" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="#FF9E00">EOF // NPCMAUL.TERMINAL</text>
-  <text x="830" y="56" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="#64748B">TRILLIONZ · INDONESIA · AUTOMATED DAILY</text>
-</svg>
-"""
-
-
 def write_svg(path: Path, content: str) -> None:
     ET.fromstring(content)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -470,11 +453,11 @@ def write_svg(path: Path, content: str) -> None:
 
 
 def main() -> None:
-    write_svg(ASSETS / "header-finance.svg", build_header_finance())
-    write_svg(ASSETS / "typing-tagline.svg", build_typing_tagline())
+    for mode in ("light", "dark"):
+        write_svg(ASSETS / f"typing-tagline-{mode}.svg", build_typing_tagline(mode))
+        write_svg(ASSETS / f"stack-{mode}.svg", build_stack_icons(mode))
     write_svg(ROOT / "galaxy.svg", build_galaxy_bloomberg())
-    write_svg(ASSETS / "footer-terminal.svg", build_footer_terminal())
-    print("Generated Bloomberg Terminal finance header, typing tagline, 3D galaxy, and footer.")
+    print("Generated clean typing taglines, 48-icon stack grids (Light/Dark), and galaxy.svg.")
 
 
 if __name__ == "__main__":

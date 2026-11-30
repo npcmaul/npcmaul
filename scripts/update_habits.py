@@ -251,9 +251,6 @@ def main() -> None:
         raise RuntimeError("No GitHub token available.")
     timestamps = fetch_commit_timestamps(token, GITHUB_USER)
     (METRICS_DIR / "habits.svg").write_text(render_raw_habits_svg(timestamps), encoding="utf-8")
-    waka_path = METRICS_DIR / "wakatime.svg"
-    if not waka_path.exists():
-        waka_path.write_text(render_wakatime_pending_svg(), encoding="utf-8")
     print(f"Generated raw lowlighter/metrics habits.svg from {len(timestamps)} commits.")
 
 
