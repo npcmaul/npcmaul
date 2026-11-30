@@ -2,9 +2,6 @@
   <img src="./assets/header-finance.svg" width="100%" alt="npcmaul - AI Solution Architect &amp; Leverage Strategist" />
 
   <img src="./assets/typing-tagline.svg" width="540" alt="Building autonomous systems that scale human capability." />
-  <br />
-
-  AI Solution Architect &amp; Leverage Strategist. Building autonomous systems that scale human capability.
 </div>
 
 ---
