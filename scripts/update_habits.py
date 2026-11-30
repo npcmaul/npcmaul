@@ -141,17 +141,17 @@ def render_raw_habits_svg(timestamps: list[datetime]) -> str:
             f'</div>'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="276" class="">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="318" class="">
     <defs>
         <style/>
     </defs>
     <style>
-      svg{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:14px;color:#777}}
-      h2,h3{{margin:8px 0 2px;padding:0;color:#0366d6;font-weight:400}}
+      svg{{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;font-size:18.5px;color:#777}}
+      h2,h3{{margin:8px 0 4px;padding:0;color:#0366d6;font-weight:400}}
       h2 svg,h3 svg{{fill:currentColor}}
-      h2{{font-size:16px}}
-      h3{{font-size:14px}}
-      .h-details{{margin:0 4px;padding-top:4px;font-size:.8rem}}
+      h2{{font-size:21px}}
+      h3{{font-size:18.5px}}
+      .h-details{{margin:0 4px;padding-top:4px;font-size:14px}}
       section&gt;.field{{margin-left:5px;margin-right:5px}}
       .field{{display:flex;align-items:center;margin-bottom:2px;white-space:nowrap}}
       .field.wrap,.row{{flex-wrap:wrap}}
@@ -161,9 +161,9 @@ def render_raw_habits_svg(timestamps: list[datetime]) -> str:
       .column{{display:flex;flex-direction:column;align-items:center}}
       .habits .facts{{margin:0;list-style-type:none;padding-left:37px}}
       .chart{{padding:0 8px}}
-      .chart-bars{{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin:8px 0 4px;flex-grow:1;min-height:70px}}
-      .chart-bars .entry{{flex-grow:1;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#666}}
-      .chart-bars .entry .value{{font-size:6px}}
+      .chart-bars{{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin:8px 0 4px;flex-grow:1;min-height:74px}}
+      .chart-bars .entry{{flex-grow:1;display:flex;flex-direction:column;align-items:center;font-size:12.5px;color:#666}}
+      .chart-bars .entry .value{{font-size:8.5px}}
       .chart-bars .bar{{width:7px;background-color:var(--color-calendar-graph-day-bg);border:1px solid var(--color-calendar-graph-day-border);border-radius:5px}}
       :root{{--color-calendar-graph-day-bg:#ebedf0;--color-calendar-graph-day-border:rgba(27,31,35,0.06);--color-calendar-graph-day-L1-bg:#9be9a8;--color-calendar-graph-day-L2-bg:#40c463;--color-calendar-graph-day-L3-bg:#30a14e;--color-calendar-graph-day-L4-bg:#216e39}}
       #metrics-end{{width:100%}}
@@ -244,6 +244,20 @@ def render_wakatime_pending_svg() -> str:
     return svg
 
 
+def normalize_leetcode_fonts(path: Path) -> None:
+    """Scale lowlighter/metrics leetcode.svg fonts to match GitHub default 16px when displayed at 49% width."""
+    if not path.exists():
+        return
+    import re
+
+    text = path.read_text(encoding="utf-8")
+    text = text.replace("font-size:14px", "font-size:18.5px")
+    text = text.replace("font-size:16px", "font-size:21px")
+    text = re.sub(r'height="(\d+)"', lambda m: f'height="{int(round(int(m.group(1)) * 1.24))}"', text, count=1)
+    ET.fromstring(text)
+    path.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
     token = get_github_token()
@@ -251,7 +265,8 @@ def main() -> None:
         raise RuntimeError("No GitHub token available.")
     timestamps = fetch_commit_timestamps(token, GITHUB_USER)
     (METRICS_DIR / "habits.svg").write_text(render_raw_habits_svg(timestamps), encoding="utf-8")
-    print(f"Generated raw lowlighter/metrics habits.svg from {len(timestamps)} commits.")
+    normalize_leetcode_fonts(METRICS_DIR / "leetcode.svg")
+    print(f"Generated raw lowlighter/metrics habits.svg from {len(timestamps)} commits and normalized leetcode.svg.")
 
 
 if __name__ == "__main__":

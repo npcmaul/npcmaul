@@ -16,31 +16,31 @@ FONT_MONO = "ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Co
 
 
 def build_header_title(mode: str) -> str:
-    """Transparent monospace profile name + gray handle matching Cosmic Telemetry typography."""
+    """Transparent monospace profile name + gray handle scaled larger for GitHub width."""
     primary = "#1f2328" if mode == "light" else "#e6edf3"
     secondary = "#656d76" if mode == "light" else "#8b949e"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 76" width="900" height="76" fill="none" role="img" aria-label="npcmaul - maulanabdulaziz">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 92" width="900" height="92" fill="none" role="img" aria-label="npcmaul - maulanabdulaziz">
   <title>npcmaul - maulanabdulaziz</title>
-  <text x="2" y="38" font-family="{FONT_MONO}" font-size="38" font-weight="700" letter-spacing="-0.6" fill="{primary}">npcmaul</text>
-  <text x="3" y="63" font-family="{FONT_MONO}" font-size="15" font-weight="500" fill="{secondary}">maulanabdulaziz</text>
+  <text x="2" y="48" font-family="{FONT_MONO}" font-size="52" font-weight="700" letter-spacing="-0.8" fill="{primary}">npcmaul</text>
+  <text x="4" y="78" font-family="{FONT_MONO}" font-size="20" font-weight="500" fill="{secondary}">maulanabdulaziz</text>
 </svg>
 """
 
 
 def build_typing_tagline() -> str:
-    """Larger (17px) Bloomberg Terminal typing tagline on 900px canvas."""
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 38" width="900" height="38">
+    """Larger (22px) Bloomberg Terminal typing tagline on 900px canvas."""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 46" width="900" height="46">
   <style>
     .tagline {{
       font-family: {FONT_MONO};
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 600;
       fill: #FF9E00;
     }}
     .prompt {{
       font-family: {FONT_MONO};
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 700;
       fill: #00D084;
     }}
@@ -54,35 +54,35 @@ def build_typing_tagline() -> str:
     }}
   </style>
 
-  <text x="2" y="25" class="prompt">&gt;_</text>
+  <text x="2" y="30" class="prompt">&gt;_</text>
 
   <clipPath id="type-clip">
-    <rect x="30" y="0" width="0" height="38">
+    <rect x="38" y="0" width="0" height="46">
       <animate attributeName="width"
-        values="0;580;580;0;0;456;456;0;0;590;590;0"
+        values="0;746;746;0;0;588;588;0;0;760;760;0"
         keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
         dur="13.5s" repeatCount="indefinite"/>
     </rect>
   </clipPath>
 
-  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)">
+  <text x="38" y="30" class="tagline" clip-path="url(#type-clip)">
     Building autonomous systems that scale human capability.
     <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.32;0.33;0.34;0.65;0.66;0.67;0.98;0.99;0.995;0.998;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)" opacity="0">
+  <text x="38" y="30" class="tagline" clip-path="url(#type-clip)" opacity="0">
     AI Solution Architect &amp; Leverage Strategist.
     <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.33;0.34;0.66;0.67;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <text x="30" y="25" class="tagline" clip-path="url(#type-clip)" opacity="0">
+  <text x="38" y="30" class="tagline" clip-path="url(#type-clip)" opacity="0">
     Turning engineering complexity into compounding leverage.
     <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.33;0.66;0.67;0.68;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 
-  <rect x="30" y="10" width="8" height="19" rx="1" class="cursor">
+  <rect x="38" y="12" width="10" height="23" rx="1" class="cursor">
     <animate attributeName="x"
-      values="30;612;612;30;30;488;488;30;30;622;622;30"
+      values="38;786;786;38;38;628;628;38;38;800;800;38"
       keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
       dur="13.5s" repeatCount="indefinite"/>
   </rect>
@@ -213,16 +213,16 @@ def build_stack_icons(mode: str) -> str:
     ]
 
     w = 900
-    icon_scale = 28 / 24
-    col_step = 54
+    icon_scale = 42 / 24
+    col_step = 55
     svg_parts: list[str] = []
-    cur_y = 15
+    cur_y = 20
 
     for title, items in groups:
         svg_parts.append(
-            f'  <text x="2" y="{cur_y}" font-family="{FONT_MONO}" font-size="13.5" font-weight="600" fill="{label_color}">{escape(title)}</text>'
+            f'  <text x="2" y="{cur_y}" font-family="{FONT_MONO}" font-size="17.5" font-weight="600" fill="{label_color}">{escape(title)}</text>'
         )
-        cur_y += 12
+        cur_y += 14
         for idx, (label, slug, col_l, col_d) in enumerate(items):
             x = 2 + idx * col_step
             y = cur_y
@@ -238,7 +238,7 @@ def build_stack_icons(mode: str) -> str:
                 f'<rect x="0" y="0" width="24" height="24" fill="transparent"/>'
                 f'{inner}</g>'
             )
-        cur_y += 50
+        cur_y += 68
 
     total_h = cur_y - 4
     return (
