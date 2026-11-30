@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 34" width="540" height="34">
+  <style>
+    .tagline {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #FF9E00;
+    }
+    .prompt {
+      font-family: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #00D084;
+    }
+    .cursor {
+      fill: #00D084;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.01%, 100% { opacity: 0; }
+    }
+  </style>
+
+  <text x="14" y="22" class="prompt">&gt;_</text>
+
+  <clipPath id="type-clip">
+    <rect x="38" y="0" width="0" height="34">
+      <animate attributeName="width"
+        values="0;456;456;0;0;360;360;0;0;468;468;0"
+        keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
+        dur="13.5s" repeatCount="indefinite"/>
+    </rect>
+  </clipPath>
+
+  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)">
+    Building autonomous systems that scale human capability.
+    <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;0.32;0.33;0.34;0.65;0.66;0.67;0.98;0.99;0.995;0.998;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
+  </text>
+
+  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)" opacity="0">
+    AI Solution Architect &amp; Leverage Strategist.
+    <animate attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.33;0.34;0.66;0.67;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
+  </text>
+
+  <text x="38" y="22" class="tagline" clip-path="url(#type-clip)" opacity="0">
+    Turning engineering complexity into compounding leverage.
+    <animate attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.33;0.66;0.67;0.68;0.98;0.99;1" dur="13.5s" calcMode="discrete" repeatCount="indefinite"/>
+  </text>
+
+  <rect x="38" y="9" width="7" height="16" rx="1" class="cursor">
+    <animate attributeName="x"
+      values="38;494;494;38;38;398;398;38;38;506;506;38"
+      keyTimes="0;0.14;0.29;0.33;0.34;0.48;0.63;0.67;0.68;0.82;0.96;1"
+      dur="13.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
