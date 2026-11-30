@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="294" viewBox="0 0 880 294" fill="none" role="img" aria-label="Recent Engineering Activity">
+  <title>Recent Engineering Activity - npcmaul</title>
+  <style>.sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif; } .mono { font-family: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Fira Code', Menlo, monospace; }</style>
+  <defs>
+    <linearGradient id="act-dark-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.035"/>
+    </linearGradient>
+    <linearGradient id="act-dark-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="act-dark-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="act-dark-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="act-dark-shadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <clipPath id="act-dark-clip">
+    <rect x="14" y="12" width="852" height="270" rx="24"/>
+  </clipPath>
+  <rect x="14" y="12" width="852" height="270" rx="24" fill="#0F172A" fill-opacity="0.46" filter="url(#act-dark-shadow)"/>
+  <g clip-path="url(#act-dark-clip)">
+    <circle cx="158" cy="64" r="132" fill="#38BDF8" fill-opacity="0.22" filter="url(#act-dark-blur)"/>
+    <circle cx="721" cy="229" r="141" fill="#6366F1" fill-opacity="0.20" filter="url(#act-dark-blur)"/>
+    <circle cx="492" cy="41" r="99" fill="#2DD4BF" fill-opacity="0.14" filter="url(#act-dark-blur)"/>
+    <rect x="14" y="12" width="852" height="270" rx="24" fill="url(#act-dark-surface)"/>
+    <line x1="42" y1="13" x2="838" y2="13" stroke="url(#act-dark-sheen)" stroke-width="1.2"/>
+  </g>
+  <rect x="14.5" y="12.5" width="851" height="269" rx="24" stroke="url(#act-dark-border)" stroke-width="1"/>
+  <text x="42" y="42" class="mono" font-size="11" font-weight="600" letter-spacing="1.4" fill="#38BDF8">RECENT ACTIVITY</text>
+  <text x="42" y="60" class="sans" font-size="12.5" fill="#94A3B8">Latest commits, branches &amp; repository events</text>
+  <g transform="translate(678, 28)">
+    <rect x="0" y="0" width="160" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+    <circle cx="14" cy="12" r="3.2" fill="#34D399"/>
+    <text x="24" y="15.5" class="mono" font-size="10.2" fill="#94A3B8">Public feed · Live</text>
+  </g>
+  <g transform="translate(42, 82)">
+    <rect x="0" y="0" width="796" height="32" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="16" cy="16" r="3.8" fill="#38BDF8"/>
+    <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#F8FAFC">Created branch main</text>
+    <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#38BDF8">npcmaul/npcmaul</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">30m ago</text>
+  </g>
+  <g transform="translate(42, 120)">
+    <rect x="0" y="0" width="796" height="32" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="16" cy="16" r="3.8" fill="#94A3B8"/>
+    <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#F8FAFC">Starred KHolodilin/repo-growth-monitor</text>
+    <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#38BDF8">KHolodilin/repo-growth-monitor</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">2h ago</text>
+  </g>
+  <g transform="translate(42, 158)">
+    <rect x="0" y="0" width="796" height="32" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="16" cy="16" r="3.8" fill="#94A3B8"/>
+    <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#F8FAFC">Starred DeadInternetStudios/100x-engineer-skill</text>
+    <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#38BDF8">DeadInternetStudios/100x-en...</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">2h ago</text>
+  </g>
+  <g transform="translate(42, 196)">
+    <rect x="0" y="0" width="796" height="32" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="16" cy="16" r="3.8" fill="#818CF8"/>
+    <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#F8FAFC">Merged PR: Pull request</text>
+    <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#38BDF8">npcmaul/dotfiles</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">23h ago</text>
+  </g>
+  <g transform="translate(42, 234)">
+    <rect x="0" y="0" width="796" height="32" rx="10" fill="#0F172A" fill-opacity="0.74" stroke="#FFFFFF" stroke-opacity="0.20" stroke-width="0.8"/>
+    <circle cx="16" cy="16" r="3.8" fill="#818CF8"/>
+    <text x="29" y="20" class="sans" font-size="12" font-weight="500" fill="#F8FAFC">Opened PR: Pull request</text>
+    <text x="708" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#38BDF8">npcmaul/dotfiles</text>
+    <text x="782" y="19.5" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">23h ago</text>
+  </g>
+</svg>

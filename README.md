@@ -63,7 +63,11 @@
 <p><strong>Full-Year Activity</strong><br /><sub>daily engineering consistency</sub></p>
 
 <div align="center">
-  <img src="./assets/metrics/calendar.svg" width="100%" alt="Full-Year Contribution Calendar" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/calendar-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/calendar-light.svg" />
+    <img src="./assets/metrics/calendar-light.svg" width="100%" alt="Full-Year Contribution Calendar" />
+  </picture>
 </div>
 
 <br />
@@ -74,9 +78,17 @@
   <summary><strong>In-Depth Language Analysis &amp; Coding Habits</strong></summary>
   <br />
   <div align="center">
-    <img src="./assets/metrics/languages-indepth.svg" width="100%" alt="In-Depth Languages Analysis" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/languages-indepth-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/languages-indepth-light.svg" />
+      <img src="./assets/metrics/languages-indepth-light.svg" width="100%" alt="In-Depth Languages Analysis" />
+    </picture>
     <br />
-    <img src="./assets/metrics/habits.svg" width="100%" alt="Coding Habits and Activity Charts" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/habits-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/habits-light.svg" />
+      <img src="./assets/metrics/habits-light.svg" width="100%" alt="Coding Habits and Activity Charts" />
+    </picture>
   </div>
 </details>
 
@@ -84,7 +96,11 @@
   <summary><strong>Recent Activity Timeline</strong></summary>
   <br />
   <div align="center">
-    <img src="./assets/metrics/recent-activity.svg" width="100%" alt="Recent Engineering Activity" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/recent-activity-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/recent-activity-light.svg" />
+      <img src="./assets/metrics/recent-activity-light.svg" width="100%" alt="Recent Engineering Activity" />
+    </picture>
   </div>
 </details>
 
@@ -92,9 +108,17 @@
   <summary><strong>LeetCode &amp; WakaTime Telemetry</strong></summary>
   <br />
   <div align="center">
-    <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Telemetry" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/leetcode-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/leetcode-light.svg" />
+      <img src="./assets/metrics/leetcode-light.svg" width="100%" alt="LeetCode Telemetry" />
+    </picture>
     <br />
-    <img src="./assets/metrics/wakatime.svg" width="100%" alt="WakaTime Telemetry" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/wakatime-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/metrics/wakatime-light.svg" />
+      <img src="./assets/metrics/wakatime-light.svg" width="100%" alt="WakaTime Telemetry" />
+    </picture>
   </div>
 </details>
 

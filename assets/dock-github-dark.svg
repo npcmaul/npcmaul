@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="156" height="40" viewBox="0 0 156 40" fill="none" role="img" aria-label="GitHub Profile">
   <title>GitHub Profile</title>
   <style>.sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif; }</style>
-  
   <defs>
     <linearGradient id="dock-github-dark-surface" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.10"/>
@@ -25,7 +24,6 @@
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
     </filter>
   </defs>
-
   <rect x="4" y="4" width="148" height="32" rx="16" fill="#0F172A" fill-opacity="0.46"/>
   <rect x="4" y="4" width="148" height="32" rx="16" fill="url(#dock-github-dark-surface)" stroke="url(#dock-github-dark-border)" stroke-width="1"/>
   <text x="78.0" y="24.2" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#F8FAFC">GitHub Profile</text>

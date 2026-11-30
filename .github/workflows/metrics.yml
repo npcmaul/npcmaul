@@ -17,149 +17,30 @@ jobs:
   telemetry:
     runs-on: ubuntu-latest
     steps:
-      - name: Detect optional telemetry credentials
-        id: config
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate iOS Glassmorphism Telemetry SVGs
         env:
-          HAS_WAKATIME: ${{ secrets.WAKATIME_API_KEY != '' }}
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GITHUB_USER: npcmaul
           LEETCODE_USER: ${{ vars.LEETCODE_USER }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: python3 scripts/update_telemetry.py
+
+      - name: Commit updated telemetry SVGs
         run: |
-          echo "has_wakatime=${HAS_WAKATIME}" >> "$GITHUB_OUTPUT"
-          if [ -n "${LEETCODE_USER}" ]; then
-            echo "has_leetcode=true" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/metrics/*.svg
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit."
           else
-            echo "has_leetcode=false" >> "$GITHUB_OUTPUT"
+            git commit -m "chore(metrics): refresh iOS glass telemetry"
+            git push
           fi
-
-      - name: Generate Full-Year Calendar
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/calendar.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update full-year calendar"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-      - name: Generate In-Depth Languages Analysis
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/languages-indepth.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update in-depth languages analysis"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_languages: yes
-          plugin_languages_indepth: yes
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 8
-          plugin_languages_analysis_timeout: 15
-
-      - name: Generate Coding Habits & Activity Charts
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/habits.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update coding habits"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_charts_type: classic
-
-      - name: Generate Recent Activity Timeline
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/recent-activity.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update recent activity"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_activity: yes
-          plugin_activity_limit: 5
-          plugin_activity_days: 30
-          plugin_activity_filter: all
-          plugin_activity_visibility: public
-          plugin_activity_timestamps: yes
-
-      - name: Generate LeetCode Telemetry
-        if: steps.config.outputs.has_leetcode == 'true'
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/leetcode.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update leetcode telemetry"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_leetcode: yes
-          plugin_leetcode_user: ${{ vars.LEETCODE_USER }}
-          plugin_leetcode_sections: solved, skills, recent
-          plugin_leetcode_limit_skills: 8
-          plugin_leetcode_limit_recent: 3
-
-      - name: Generate WakaTime Telemetry
-        if: steps.config.outputs.has_wakatime == 'true'
-        uses: lowlighter/metrics@latest
-        continue-on-error: true
-        with:
-          filename: assets/metrics/wakatime.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          committer_message: "chore(metrics): update wakatime telemetry"
-          user: npcmaul
-          template: classic
-          base: ""
-          config_timezone: Asia/Jakarta
-          config_twemoji: yes
-          config_padding: 0, 2%
-          retries: 2
-          retries_output_action: 3
-          plugin_wakatime: yes
-          plugin_wakatime_token: ${{ secrets.WAKATIME_API_KEY }}
-          plugin_wakatime_sections: time, projects, languages, editors, os
-          plugin_wakatime_days: 7
-          plugin_wakatime_limit: 6
