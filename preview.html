@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>npcmaul GitHub Profile - Local Theme Preview</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --border: #d0d7de;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --pill-bg: rgba(15, 23, 42, 0.06);
+      --pill-active: #ffffff;
+    }
+    html[data-theme="dark"] {
+      --bg: #0d1117;
+      --border: #30363d;
+      --fg: #e6edf3;
+      --muted: #8b949e;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-active: rgba(255, 255, 255, 0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .toolbar {
+      max-width: 896px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      gap: 4px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--fg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--pill-active);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    }
+    .readme {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 28px 32px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .section-title { margin: 22px 0 10px; line-height: 1.35; }
+    .section-title sub { color: var(--muted); font-size: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .grid a img, .full img { width: 100%; display: block; }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    .dock {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dock img { height: 40px; display: block; }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .readme { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Local GitHub Canvas Preview (<code>#ffffff</code> / <code>#0d1117</code>)</span>
+    <div class="segmented">
+      <button id="btn-light" type="button">Light Mode</button>
+      <button id="btn-dark" type="button" class="active">Dark Mode</button>
+    </div>
+  </div>
+
+  <main class="readme">
+    <div class="full">
+      <img data-svg="hero" alt="Hero Glass Card" />
+    </div>
+    <br />
+    <div class="full">
+      <a href="https://github.com/npcmaul?tab=repositories" target="_blank" rel="noreferrer">
+        <img data-svg="orbital" alt="Glass Orbital Telemetry" />
+      </a>
+    </div>
+
+    <p class="section-title"><strong>Featured Builds</strong><br /><sub>selected systems &amp; active repositories</sub></p>
+    <div class="grid">
+      <a href="https://github.com/npcmaul/thesis-companion" target="_blank" rel="noreferrer"><img data-svg="card-thesis" alt="thesis-companion" /></a>
+      <a href="https://github.com/npcmaul/dotfiles" target="_blank" rel="noreferrer"><img data-svg="card-dotfiles" alt="dotfiles" /></a>
+      <a href="https://github.com/npcmaul/AI_Powered_Resume_App" target="_blank" rel="noreferrer"><img data-svg="card-resume" alt="AI_Powered_Resume_App" /></a>
+      <a href="https://github.com/npcmaul?tab=repositories" target="_blank" rel="noreferrer"><img data-svg="card-explore" alt="All Repositories" /></a>
+    </div>
+
+    <p class="section-title"><strong>Full-Year Activity</strong><br /><sub>daily engineering consistency</sub></p>
+    <div class="full">
+      <img src="./assets/metrics/calendar.svg" alt="Full-Year Calendar" />
+    </div>
+
+    <p class="section-title"><strong>Deep Telemetry</strong><br /><sub>tap to expand interactive breakdowns</sub></p>
+    <details>
+      <summary>In-Depth Language Analysis &amp; Coding Habits</summary>
+      <div class="full" style="margin-top: 12px;">
+        <img src="./assets/metrics/languages-indepth.svg" alt="In-Depth Languages" />
+        <img src="./assets/metrics/habits.svg" alt="Coding Habits" style="margin-top: 8px;" />
+      </div>
+    </details>
+    <details>
+      <summary>Recent Activity Timeline</summary>
+      <div class="full" style="margin-top: 12px;">
+        <img src="./assets/metrics/recent-activity.svg" alt="Recent Activity" />
+      </div>
+    </details>
+    <details>
+      <summary>LeetCode &amp; WakaTime Telemetry</summary>
+      <div class="full" style="margin-top: 12px;">
+        <img src="./assets/metrics/leetcode.svg" alt="LeetCode Telemetry" />
+        <img src="./assets/metrics/wakatime.svg" alt="WakaTime Telemetry" style="margin-top: 8px;" />
+      </div>
+    </details>
+
+    <div class="dock">
+      <a href="https://github.com/npcmaul" target="_blank" rel="noreferrer"><img data-svg="dock-github" alt="GitHub" /></a>
+      <a href="https://github.com/npcmaul?tab=repositories" target="_blank" rel="noreferrer"><img data-svg="dock-repos" alt="Repositories" /></a>
+      <a href="https://github.com/npcmaul/thesis-companion" target="_blank" rel="noreferrer"><img data-svg="dock-thesis" alt="Thesis Companion" /></a>
+    </div>
+  </main>
+
+  <script>
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      document.getElementById("btn-light").classList.toggle("active", mode === "light");
+      document.getElementById("btn-dark").classList.toggle("active", mode === "dark");
+      document.querySelectorAll("img[data-svg]").forEach((img) => {
+        img.src = `./assets/${img.dataset.svg}-${mode}.svg`;
+      });
+    }
+    document.getElementById("btn-light").addEventListener("click", () => applyTheme("light"));
+    document.getElementById("btn-dark").addEventListener("click", () => applyTheme("dark"));
+    applyTheme("dark");
+  </script>
+</body>
+</html>
