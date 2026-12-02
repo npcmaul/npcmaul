@@ -44,6 +44,7 @@ jobs:
               token: $token,
               committer_token: $committer_token,
               committer_message: "chore(metrics): update coding habits",
+              output_action: "commit",
               user: "npcmaul",
               commits_authoring: "npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com",
               template: "classic",
@@ -60,7 +61,7 @@ jobs:
               plugin_habits_facts: "yes",
               plugin_habits_charts: "yes",
               plugin_habits_charts_type: "classic"
-            } | to_entries[] | "INPUT_\(.key|ascii_upcase)=\(.value|@uri)"' > /tmp/metrics.env
+            } | to_entries[] | "INPUT_\(.key|ascii_upcase)=\(.value)"' > /tmp/metrics.env
           env | grep -E '^(GITHUB|ACTIONS|CI|TZ)=' >> /tmp/metrics.env
 
           docker run --init --rm \
