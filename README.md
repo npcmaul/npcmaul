@@ -4,9 +4,6 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/header-title-light.svg" />
     <img src="./assets/header-title-light.svg" width="100%" alt="npcmaul - maulanabdulaziz" />
   </picture>
-</p>
-
-<p>
   <img src="./assets/typing-tagline.svg" width="100%" alt="Building autonomous systems that scale human capability." />
 </p>
 
