@@ -9,7 +9,8 @@
 
 <p>
   <a href="https://github.com/npcmaul/github-stats-transparent">
-    <img src="https://raw.githubusercontent.com/npcmaul/github-stats-transparent/output/generated/overview.svg" alt="GitHub Stats Overview" />
+    <img src="https://raw.githubusercontent.com/npcmaul/github-stats-transparent/output/generated/overview.svg" width="49%" alt="GitHub Stats Overview" />
+    <img src="https://raw.githubusercontent.com/npcmaul/github-stats-transparent/output/generated/languages.svg" width="49%" alt="GitHub Top Languages" />
   </a>
 </p>
 
@@ -83,10 +84,9 @@
   </a>
 </p>
 
-<p>
-  <img src="./assets/metrics/habits.svg" alt="Coding Habits" />
-</p>
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
 
 <p>
-  <img src="./assets/metrics/leetcode.svg" alt="LeetCode Statistics" />
+  <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Statistics" />
 </p>
