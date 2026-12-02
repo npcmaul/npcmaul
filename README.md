@@ -85,6 +85,41 @@
 </p>
 
 <!--START_SECTION:waka-->
+**🐱 My GitHub Data** 
+
+> 📦 ? Used in GitHub's Storage 
+ > 
+> 🏆 115 Contributions in the Year 2026
+ > 
+> 🚫 Not Opted to Hire
+ > 
+> 📜 12 Public Repositories 
+ > 
+> 🔑 0 Private Repositories 
+ > 
+**I'm a Night 🦉** 
+
+```text
+🌞 Morning                16 commits          ███░░░░░░░░░░░░░░░░░░░░░░   13.91 % 
+🌆 Daytime                40 commits          █████████░░░░░░░░░░░░░░░░   34.78 % 
+🌃 Evening                48 commits          ██████████░░░░░░░░░░░░░░░   41.74 % 
+🌙 Night                  11 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   09.57 % 
+```
+📅 **I'm Most Productive on Saturday** 
+
+```text
+Monday                   26 commits          ██████░░░░░░░░░░░░░░░░░░░   22.61 % 
+Tuesday                  4 commits           █░░░░░░░░░░░░░░░░░░░░░░░░   03.48 % 
+Wednesday                9 commits           ██░░░░░░░░░░░░░░░░░░░░░░░   07.83 % 
+Thursday                 9 commits           ██░░░░░░░░░░░░░░░░░░░░░░░   07.83 % 
+Friday                   8 commits           ██░░░░░░░░░░░░░░░░░░░░░░░   06.96 % 
+Saturday                 34 commits          ███████░░░░░░░░░░░░░░░░░░   29.57 % 
+Sunday                   25 commits          █████░░░░░░░░░░░░░░░░░░░░   21.74 % 
+```
+
+
+
+ Last Updated on 02/12/2026 12:03:14 UTC
 <!--END_SECTION:waka-->
 
 <p>
