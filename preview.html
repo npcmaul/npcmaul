@@ -14,7 +14,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.5;
     }
     .toolbar {
@@ -41,13 +41,11 @@
       border: 1px solid var(--border);
       border-radius: 6px;
     }
-    p { margin: 0 0 16px; }
+    p { margin: 0 0 14px; }
     .full { width: 100%; height: auto; display: block; }
-    .two-col {
-      display: flex;
-      gap: 2%;
-      align-items: flex-start;
-    }
+    .icons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .icons img { height: 38px; width: auto; }
+    .two-col { display: flex; gap: 2%; align-items: flex-start; }
     .two-col img { width: 49%; height: auto; display: block; }
   </style>
 </head>
@@ -62,12 +60,77 @@
   <main class="readme">
     <p><img class="full" data-svg="header-title" alt="npcmaul" /></p>
     <p><img class="full" src="./assets/typing-tagline.svg" alt="Tagline" /></p>
-    <p><img class="full" data-svg="stack" alt="Tech Stack" /></p>
+
+    <p><strong>Software Engineering</strong></p>
+    <p class="icons">
+      <img src="https://cdn.simpleicons.org/typescript/3178C6/3B82F6" alt="TypeScript" />
+      <img src="https://cdn.simpleicons.org/javascript/CA8A04/F7DF1E" alt="JavaScript" />
+      <img src="https://cdn.simpleicons.org/cplusplus/00599C/38BDF8" alt="C++" />
+      <img src="https://cdn.simpleicons.org/c/5C6BC0/93C5FD" alt="C" />
+      <img src="https://cdn.simpleicons.org/openjdk/EA580C/FB923C" alt="Java" />
+      <img src="https://cdn.simpleicons.org/html5/E34F26/F97316" alt="HTML5" />
+      <img src="https://cdn.simpleicons.org/css/1572B6/38BDF8" alt="CSS3" />
+      <img src="https://cdn.simpleicons.org/react/0284C7/61DAFB" alt="React" />
+      <img src="https://cdn.simpleicons.org/reactrouter/CA4245/F43F5E" alt="React Router" />
+      <img src="https://cdn.simpleicons.org/vite/646CFF/818CF8" alt="Vite" />
+      <img src="https://cdn.simpleicons.org/tailwindcss/0891B2/38BDF8" alt="Tailwind CSS" />
+      <img src="./assets/icons/zustand.svg" alt="Zustand" />
+      <img src="https://cdn.simpleicons.org/nodedotjs/4D8B3E/5FA04E" alt="Node.js" />
+      <img src="https://cdn.simpleicons.org/flask/1F2328/E6EDF3" alt="Flask" />
+    </p>
+
+    <p><strong>AI Agent</strong></p>
+    <p class="icons">
+      <img src="./assets/icons/openai.svg" alt="OpenAI" />
+      <img src="https://cdn.simpleicons.org/googlegemini/4285F4/60A5FA" alt="Gemini" />
+      <img src="https://cdn.simpleicons.org/anthropic/C26040/D97757" alt="Claude" />
+      <img src="./assets/icons/antigravity.svg" alt="Antigravity" />
+      <img src="./assets/icons/opencode.svg" alt="OpenCode" />
+      <img src="https://cdn.simpleicons.org/githubcopilot/1F2328/E6EDF3" alt="Copilot" />
+    </p>
+
+    <p><strong>Data Science</strong></p>
+    <p class="icons">
+      <img src="https://cdn.simpleicons.org/python/3776AB/4B8BBE" alt="Python" />
+      <img src="https://cdn.simpleicons.org/jupyter/F37626/FB923C" alt="Jupyter" />
+      <img src="https://cdn.simpleicons.org/googlecolab/D97706/F9AB00" alt="Colab" />
+      <img src="https://cdn.simpleicons.org/numpy/0284C7/4DABCF" alt="NumPy" />
+      <img src="https://cdn.simpleicons.org/pandas/150458/818CF8" alt="Pandas" />
+      <img src="https://cdn.simpleicons.org/scikitlearn/EA580C/F7931E" alt="scikit-learn" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/matplotlib/matplotlib-original.svg" alt="Matplotlib" />
+      <img src="./assets/icons/seaborn.svg" alt="Seaborn" />
+      <img src="https://cdn.simpleicons.org/duckdb/CA8A04/FFF000" alt="DuckDB" />
+      <img src="https://cdn.simpleicons.org/polars/CD792C/F59E0B" alt="Polars" />
+      <img src="https://cdn.simpleicons.org/sqlite/003B57/38BDF8" alt="SQLite" />
+      <img src="https://cdn.simpleicons.org/huggingface/D97706/FFD21E" alt="Hugging Face" />
+    </p>
+
+    <p><strong>Development Environment</strong></p>
+    <p class="icons">
+      <img src="https://cdn.simpleicons.org/git/F05032/F87171" alt="Git" />
+      <img src="https://cdn.simpleicons.org/githubactions/2088FF/60A5FA" alt="GitHub Actions" />
+      <img src="https://cdn.simpleicons.org/docker/2496ED/38BDF8" alt="Docker" />
+      <img src="https://cdn.simpleicons.org/archlinux/1793D1/38BDF8" alt="Arch Linux" />
+      <img src="./assets/icons/omarchy.svg" alt="Omarchy" />
+      <img src="https://cdn.simpleicons.org/nixos/5277C3/7EBAAE" alt="Nix" />
+      <img src="https://cdn.simpleicons.org/tmux/15803D/22C55E" alt="tmux" />
+      <img src="https://cdn.simpleicons.org/gnubash/3F8E1E/4EAA25" alt="Bash" />
+      <img src="https://cdn.simpleicons.org/arduino/00878F/2DD4BF" alt="Arduino" />
+      <img src="https://cdn.simpleicons.org/ruff/65A30D/D7FF64" alt="Ruff" />
+      <img src="./assets/icons/mypy.svg" alt="Mypy" />
+      <img src="https://cdn.simpleicons.org/pytest/0A9EDC/38BDF8" alt="Pytest" />
+      <img src="./assets/icons/hypothesis.svg" alt="Hypothesis" />
+      <img src="./assets/icons/gitleaks.svg" alt="Gitleaks" />
+      <img src="https://cdn.simpleicons.org/excalidraw/6965DB/818CF8" alt="Excalidraw" />
+      <img src="https://cdn.simpleicons.org/obsidian/7C3AED/A78BFA" alt="Obsidian" />
+    </p>
+
     <p>
       <a href="https://github.com/npcmaul?tab=repositories" target="_blank" rel="noreferrer">
         <img class="full" src="./galaxy.svg" alt="Galaxy" />
       </a>
     </p>
+
     <p class="two-col">
       <img src="./assets/metrics/habits.svg" alt="Coding Habits" />
       <img src="./assets/metrics/leetcode.svg" alt="LeetCode" />

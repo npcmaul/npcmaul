@@ -17,7 +17,61 @@ jobs:
   telemetry:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate LeetCode Telemetry
+      - name: Generate Coding Habits (official lowlighter/metrics + PR #1807 PushEvent guard)
+        env:
+          METRICS_TOKEN_VAL: ${{ secrets.METRICS_TOKEN || github.token }}
+          COMMITTER_TOKEN_VAL: ${{ github.token }}
+          EXTRAS_CSS_VAL: "svg{font-size:17px!important} h2{font-size:19px!important} h3{font-size:17px!important}"
+        run: |
+          IMAGE="ghcr.io/lowlighter/metrics:v3.34"
+          docker pull "$IMAGE"
+          CID=$(docker create "$IMAGE")
+          docker cp "$CID:/metrics/source/plugins/habits/index.mjs" /tmp/habits-index.mjs
+          docker rm "$CID"
+
+          # Apply 1-line upstream fix from lowlighter/metrics#1807 for PushEvents without payload.commits
+          sed -i 's/\.flatMap(({payload}) => payload\.commits)/.flatMap(({payload}) => payload.commits).filter(Boolean)/' /tmp/habits-index.mjs
+          grep -q '\.filter(Boolean)' /tmp/habits-index.mjs
+
+          sudo mkdir -p /metrics_renders
+          rm -f /tmp/metrics.env
+          jq -rn \
+            --arg token "$METRICS_TOKEN_VAL" \
+            --arg committer_token "$COMMITTER_TOKEN_VAL" \
+            --arg extras_css "$EXTRAS_CSS_VAL" \
+            '{
+              filename: "assets/metrics/habits.svg",
+              token: $token,
+              committer_token: $committer_token,
+              committer_message: "chore(metrics): update coding habits",
+              user: "npcmaul",
+              commits_authoring: "npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com",
+              template: "classic",
+              base: "",
+              config_timezone: "Asia/Jakarta",
+              config_twemoji: "yes",
+              config_padding: "0, 2%",
+              extras_css: $extras_css,
+              retries: "2",
+              retries_output_action: "3",
+              plugin_habits: "yes",
+              plugin_habits_from: "200",
+              plugin_habits_days: "14",
+              plugin_habits_facts: "yes",
+              plugin_habits_charts: "yes",
+              plugin_habits_charts_type: "classic"
+            } | to_entries[] | "INPUT_\(.key|ascii_upcase)=\(.value|@uri)"' > /tmp/metrics.env
+          env | grep -E '^(GITHUB|ACTIONS|CI|TZ)=' >> /tmp/metrics.env
+
+          docker run --init --rm \
+            --volume "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH" \
+            --volume /metrics_renders:/renders \
+            --volume /tmp/habits-index.mjs:/metrics/source/plugins/habits/index.mjs:ro \
+            --env-file /tmp/metrics.env \
+            "$IMAGE"
+          rm -f /tmp/metrics.env
+
+      - name: Generate LeetCode Telemetry (official lowlighter/metrics)
         uses: lowlighter/metrics@latest
         with:
           filename: assets/metrics/leetcode.svg
@@ -30,6 +84,7 @@ jobs:
           config_timezone: Asia/Jakarta
           config_twemoji: yes
           config_padding: 0, 2%
+          extras_css: "svg{font-size:17px!important} h2{font-size:19px!important} h3{font-size:17px!important}"
           retries: 2
           retries_output_action: 3
           plugin_leetcode: yes
@@ -37,32 +92,3 @@ jobs:
           plugin_leetcode_sections: solved, skills, recent
           plugin_leetcode_limit_skills: 8
           plugin_leetcode_limit_recent: 3
-
-      - name: Checkout repository for Coding Habits sync
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Generate Coding Habits (raw lowlighter/metrics style)
-        env:
-          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
-          GITHUB_USER: npcmaul
-        run: python3 scripts/update_habits.py
-
-      - name: Commit updated coding habits
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/metrics/habits.svg assets/metrics/leetcode.svg
-          if git diff --cached --quiet; then
-            echo "No habits changes to commit."
-          else
-            git commit -m "chore(metrics): update coding habits"
-            git pull --rebase origin main
-            git push
-          fi
