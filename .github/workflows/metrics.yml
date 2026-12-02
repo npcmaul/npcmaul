@@ -17,10 +17,14 @@ jobs:
   telemetry:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Generate Coding Habits (official lowlighter/metrics + PR #1807 PushEvent guard)
         env:
           METRICS_TOKEN_VAL: ${{ secrets.METRICS_TOKEN || github.token }}
-          COMMITTER_TOKEN_VAL: ${{ github.token }}
           EXTRAS_CSS_VAL: "svg{font-size:17px!important} h2{font-size:19px!important} h3{font-size:17px!important}"
         run: |
           IMAGE="ghcr.io/lowlighter/metrics:v3.34"
@@ -37,14 +41,11 @@ jobs:
           rm -f /tmp/metrics.env
           jq -rn \
             --arg token "$METRICS_TOKEN_VAL" \
-            --arg committer_token "$COMMITTER_TOKEN_VAL" \
             --arg extras_css "$EXTRAS_CSS_VAL" \
             '{
-              filename: "assets/metrics/habits.svg",
+              filename: "habits.svg",
               token: $token,
-              committer_token: $committer_token,
-              committer_message: "chore(metrics): update coding habits",
-              output_action: "commit",
+              output_action: "none",
               user: "npcmaul",
               commits_authoring: "npcmaul, maulanabdulaziz, Maulana Abdul Aziz, azcuber03@gmail.com",
               template: "classic",
@@ -54,7 +55,6 @@ jobs:
               config_padding: "0, 2%",
               extras_css: $extras_css,
               retries: "2",
-              retries_output_action: "3",
               plugin_habits: "yes",
               plugin_habits_from: "200",
               plugin_habits_days: "14",
@@ -71,6 +71,17 @@ jobs:
             --env-file /tmp/metrics.env \
             "$IMAGE"
           rm -f /tmp/metrics.env
+
+          cp /metrics_renders/habits.svg assets/metrics/habits.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/metrics/habits.svg
+          if git diff --cached --quiet; then
+            echo "No habits changes to commit."
+          else
+            git commit -m "chore(metrics): update coding habits"
+            git push
+          fi
 
       - name: Generate LeetCode Telemetry (official lowlighter/metrics)
         uses: lowlighter/metrics@latest
