@@ -43,10 +43,8 @@
     }
     p { margin: 0 0 14px; }
     .full { width: 100%; height: auto; display: block; }
-    .icons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .icons img { height: 38px; width: auto; }
-    .two-col { display: flex; gap: 2%; align-items: flex-start; }
-    .two-col img { width: 49%; height: auto; display: block; }
+    .icons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .icons img { height: 28px; width: auto; }
   </style>
 </head>
 <body>
@@ -60,6 +58,11 @@
   <main class="readme">
     <p><img class="full" data-svg="header-title" alt="npcmaul" /></p>
     <p><img class="full" src="./assets/typing-tagline.svg" alt="Tagline" /></p>
+    <p>
+      <a href="https://github.com/npcmaul/github-stats-transparent" target="_blank" rel="noreferrer">
+        <img src="https://raw.githubusercontent.com/npcmaul/github-stats-transparent/output/generated/overview.svg" alt="GitHub Stats Overview" />
+      </a>
+    </p>
 
     <p><strong>Software Engineering</strong></p>
     <p class="icons">
@@ -131,10 +134,8 @@
       </a>
     </p>
 
-    <p class="two-col">
-      <img src="./assets/metrics/habits.svg" alt="Coding Habits" />
-      <img src="./assets/metrics/leetcode.svg" alt="LeetCode" />
-    </p>
+    <p><img src="./assets/metrics/habits.svg" alt="Coding Habits" /></p>
+    <p><img src="./assets/metrics/leetcode.svg" alt="LeetCode" /></p>
   </main>
   <script>
     function setTheme(mode) {

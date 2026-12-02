@@ -25,7 +25,6 @@ jobs:
       - name: Generate Coding Habits (official lowlighter/metrics + PR #1807 PushEvent guard)
         env:
           METRICS_TOKEN_VAL: ${{ secrets.METRICS_TOKEN || github.token }}
-          EXTRAS_CSS_VAL: "svg{font-size:17px!important} h2{font-size:19px!important} h3{font-size:17px!important}"
         run: |
           IMAGE="ghcr.io/lowlighter/metrics:v3.34"
           docker pull "$IMAGE"
@@ -41,7 +40,6 @@ jobs:
           rm -f /tmp/metrics.env
           jq -rn \
             --arg token "$METRICS_TOKEN_VAL" \
-            --arg extras_css "$EXTRAS_CSS_VAL" \
             '{
               filename: "habits.svg",
               token: $token,
@@ -53,7 +51,6 @@ jobs:
               config_timezone: "Asia/Jakarta",
               config_twemoji: "yes",
               config_padding: "0, 2%",
-              extras_css: $extras_css,
               retries: "2",
               plugin_habits: "yes",
               plugin_habits_from: "200",
@@ -87,7 +84,7 @@ jobs:
         uses: lowlighter/metrics@latest
         with:
           filename: assets/metrics/leetcode.svg
-          token: ${{ secrets.METRICS_TOKEN || github.token }}
+          token: NOT_NEEDED
           committer_token: ${{ github.token }}
           committer_message: "chore(metrics): update leetcode telemetry"
           user: npcmaul
@@ -96,7 +93,6 @@ jobs:
           config_timezone: Asia/Jakarta
           config_twemoji: yes
           config_padding: 0, 2%
-          extras_css: "svg{font-size:17px!important} h2{font-size:19px!important} h3{font-size:17px!important}"
           retries: 2
           retries_output_action: 3
           plugin_leetcode: yes

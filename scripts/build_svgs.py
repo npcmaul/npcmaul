@@ -161,7 +161,7 @@ def build_individual_icons() -> dict[str, str]:
 
     return {
         slug: (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="38" height="38" role="img" aria-label="{escape(title)}">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="{escape(title)}">'
             f'<title>{escape(title)}</title>{inner}</svg>\n'
         )
         for slug, (title, inner) in specs.items()
