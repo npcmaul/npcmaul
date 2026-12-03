@@ -16,7 +16,7 @@ Ever since I was a kid:
 - I worked in the hospitality industry to fund my Computer Science degree afterwards, but I couldn't find any effectiveness at all.
 
 I've learned that Time and Energy are our most valuable assets.<br>
-I'm now committed to what I truly want:
+I'm now committed to:
 
 <p>
   <img src="./assets/typing-tagline.svg" width="100%" alt="Building autonomous systems that scale human capability." />
