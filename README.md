@@ -5,7 +5,6 @@
     <img src="./assets/header-title-light.svg" width="100%" alt="npcmaul - maulanabdulaziz" />
   </picture>
 </p>
-
 Ever since I was a kid:
 - I've been selling,
 - failing as math olimpiad,
