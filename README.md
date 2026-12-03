@@ -4,8 +4,24 @@
     <source media="(prefers-color-scheme: light)" srcset="./assets/header-title-light.svg" />
     <img src="./assets/header-title-light.svg" width="100%" alt="npcmaul - maulanabdulaziz" />
   </picture>
+</p>
+
+Ever since I was a kid:
+- I've been selling,
+- failing as math olimpiad,
+- failing as an athlete,
+- failing at dropshipping business,
+- failing at stock and crypto trading.
+- I jumped into the creative industry found what I'm capable of, then realizing too late that all those tools would be inefficient due to tech growth.
+- I worked in the hospitality industry to fund my Computer Science degree afterwards, but I couldn't find any effectiveness at all.
+
+I've learned that Time and Energy are our most valuable assets.<br>
+I'm now committed to what I truly want:
+
+<p>
   <img src="./assets/typing-tagline.svg" width="100%" alt="Building autonomous systems that scale human capability." />
 </p>
+
 
 <p>
   <a href="https://github.com/npcmaul/github-stats-transparent">
