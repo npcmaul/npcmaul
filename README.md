@@ -6,22 +6,17 @@
   </picture>
 </p>
 
-Ever since I was a kid:
-- I've been selling,
-- failing as math olimpiad,
-- failing as an athlete,
-- failing at dropshipping business,
-- failing at stock and crypto trading.
-- I jumped into the creative industry found what I'm capable of, then realizing too late that all those tools would be inefficient due to tech growth.
-- I worked in the hospitality industry to fund my Computer Science degree afterwards, but I couldn't find any effectiveness at all.
+I spent my early years testing different fields. I started selling as a kid, competed in math Olympiads, and trained as an athlete. Later, I tried dropshipping, stock trading, and crypto trends.
 
-I've learned that Time and Energy are our most valuable assets.<br>
-I'm now committed to:
+I found my strengths in the creative industry, but rapid technology changes made manual tools inefficient. After that, I worked in hospitality to fund my Computer Science degree. That work confirmed one lesson: trading hours for linear output is ineffective.
+
+> **Time and energy are finite. Raw effort does not scale.**
+
+Humans should direct systems, not repeat tasks. That principle defines my work today.
 
 <p>
   <img src="./assets/typing-tagline.svg" width="100%" alt="Building autonomous systems that scale human capability." />
 </p>
-
 
 <p>
   <a href="https://github.com/npcmaul/github-stats-transparent">
