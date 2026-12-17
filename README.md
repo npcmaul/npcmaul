@@ -25,6 +25,55 @@ Humans should direct systems, not repeat tasks. That principle defines my work t
   </a>
 </p>
 
+<p>
+  <a href="https://github.com/npcmaul?tab=repositories">
+    <img src="./galaxy.svg" width="100%" alt="npcmaul Cosmic Telemetry Galaxy" />
+  </a>
+</p>
+
+<!--START_SECTION:waka-->
+**🐱 My GitHub Data** 
+
+> 📦 ? Used in GitHub's Storage 
+ > 
+> 🏆 205 Contributions in the Year 2026
+ > 
+> 🚫 Not Opted to Hire
+ > 
+> 📜 16 Public Repositories 
+ > 
+> 🔑 0 Private Repositories 
+ > 
+**I'm an Early 🐤** 
+
+```text
+🌞 Morning                26 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   07.43 % 
+🌆 Daytime                165 commits         ████████████░░░░░░░░░░░░░   47.14 % 
+🌃 Evening                146 commits         ██████████░░░░░░░░░░░░░░░   41.71 % 
+🌙 Night                  13 commits          █░░░░░░░░░░░░░░░░░░░░░░░░   03.71 % 
+```
+📅 **I'm Most Productive on Saturday** 
+
+```text
+Monday                   52 commits          ████░░░░░░░░░░░░░░░░░░░░░   14.86 % 
+Tuesday                  20 commits          █░░░░░░░░░░░░░░░░░░░░░░░░   05.71 % 
+Wednesday                9 commits           █░░░░░░░░░░░░░░░░░░░░░░░░   02.57 % 
+Thursday                 29 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   08.29 % 
+Friday                   64 commits          █████░░░░░░░░░░░░░░░░░░░░   18.29 % 
+Saturday                 93 commits          ███████░░░░░░░░░░░░░░░░░░   26.57 % 
+Sunday                   83 commits          ██████░░░░░░░░░░░░░░░░░░░   23.71 % 
+```
+
+
+<p>
+  <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Statistics" />
+</p>
+
+
+ Last Updated on 17/12/2026 01:25:15 UTC
+<!--END_SECTION:waka-->
+
+
 <p><strong>Software Engineering</strong></p>
 <p>
   <img src="https://cdn.simpleicons.org/typescript/3178C6/3B82F6" height="28" alt="TypeScript" title="TypeScript" />&nbsp;
@@ -89,50 +138,3 @@ Humans should direct systems, not repeat tasks. That principle defines my work t
   <img src="https://cdn.simpleicons.org/obsidian/7C3AED/A78BFA" height="28" alt="Obsidian" title="Obsidian" />
 </p>
 
-<p>
-  <a href="https://github.com/npcmaul?tab=repositories">
-    <img src="./galaxy.svg" width="100%" alt="npcmaul Cosmic Telemetry Galaxy" />
-  </a>
-</p>
-
-<!--START_SECTION:waka-->
-**🐱 My GitHub Data** 
-
-> 📦 ? Used in GitHub's Storage 
- > 
-> 🏆 205 Contributions in the Year 2026
- > 
-> 🚫 Not Opted to Hire
- > 
-> 📜 16 Public Repositories 
- > 
-> 🔑 0 Private Repositories 
- > 
-**I'm an Early 🐤** 
-
-```text
-🌞 Morning                26 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   07.43 % 
-🌆 Daytime                165 commits         ████████████░░░░░░░░░░░░░   47.14 % 
-🌃 Evening                146 commits         ██████████░░░░░░░░░░░░░░░   41.71 % 
-🌙 Night                  13 commits          █░░░░░░░░░░░░░░░░░░░░░░░░   03.71 % 
-```
-📅 **I'm Most Productive on Saturday** 
-
-```text
-Monday                   52 commits          ████░░░░░░░░░░░░░░░░░░░░░   14.86 % 
-Tuesday                  20 commits          █░░░░░░░░░░░░░░░░░░░░░░░░   05.71 % 
-Wednesday                9 commits           █░░░░░░░░░░░░░░░░░░░░░░░░   02.57 % 
-Thursday                 29 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   08.29 % 
-Friday                   64 commits          █████░░░░░░░░░░░░░░░░░░░░   18.29 % 
-Saturday                 93 commits          ███████░░░░░░░░░░░░░░░░░░   26.57 % 
-Sunday                   83 commits          ██████░░░░░░░░░░░░░░░░░░░   23.71 % 
-```
-
-
-
- Last Updated on 17/12/2026 01:25:15 UTC
-<!--END_SECTION:waka-->
-
-<p>
-  <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Statistics" />
-</p>
