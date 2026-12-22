@@ -57,6 +57,11 @@ Sunday                   71 commits          █████░░░░░░�
  Last Updated on 22/12/2026 02:06:56 UTC
 <!--END_SECTION:waka-->
 
+<p>
+  <img src="./assets/metrics/leetcode.svg" width="100%" alt="LeetCode Telemetry" />
+</p>
+
+
 
 <p><strong>Software Engineering</strong></p>
 <p>

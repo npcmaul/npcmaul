@@ -2,8 +2,8 @@ name: Waka Readme Stats
 
 on:
   schedule:
-    # Daily at 03:15 WIB (20:15 UTC)
-    - cron: "15 20 * * *"
+    # Daily 01:15 WIB target (18:15 UTC); GitHub schedule runs are often delayed hours
+    - cron: "15 18 * * *"
   workflow_dispatch:
 
 permissions:
