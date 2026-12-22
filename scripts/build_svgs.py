@@ -174,14 +174,77 @@ def write_svg(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def fetch_repos() -> list[dict]:
+    """Own public non-fork repos (excluding the profile repo), newest push first."""
+    import json
+    import os
+    import urllib.request
+
+    req = urllib.request.Request(
+        "https://api.github.com/users/npcmaul/repos?per_page=100&sort=pushed",
+        headers={"Accept": "application/vnd.github+json",
+                 **({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
+                    if os.environ.get("GITHUB_TOKEN") else {})},
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        repos = json.load(resp)
+    return [r for r in repos if not r["fork"] and r["name"] != "npcmaul"]
+
+
+def build_galaxy(repos: list[dict]) -> str:
+    """900x440 cosmic telemetry galaxy; planets = 9 most recently pushed repos."""
+    import math
+
+    shown = repos[:9]
+    cx, cy = 450, 220
+    colors = ["#FF9E00", "#00D084", "#60A5FA", "#C084FC", "#F472B6",
+              "#2DD4BF", "#FACC15", "#FB923C", "#A78BFA"]
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" height="100%">',
+        '<defs><radialGradient id="spaceBg" cx="50%" cy="50%" r="72%">'
+        '<stop offset="0%" stop-color="#141C2B"/><stop offset="48%" stop-color="#0A0F17"/>'
+        '<stop offset="100%" stop-color="#05070B"/></radialGradient></defs>',
+        '<rect width="900" height="440" fill="url(#spaceBg)"/>',
+    ]
+    for ring, (rx, ry) in enumerate([(150, 62), (250, 104), (350, 146)]):
+        parts.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" '
+                     f'stroke="#334155" stroke-width="1" stroke-dasharray="3 6" opacity="0.8"/>')
+    for i, repo in enumerate(shown):
+        ring = i // 3
+        rx, ry = [(150, 62), (250, 104), (350, 146)][ring]
+        ang = math.radians(-90 + (i % 3) * 120 + ring * 40)
+        x, y = cx + rx * math.cos(ang), cy + ry * math.sin(ang)
+        col = colors[i % len(colors)]
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="17" fill="{col}" opacity="0.16"/>')
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="{col}"/>')
+        anchor = "middle"
+        parts.append(f'<text x="{x:.0f}" y="{y - 24:.0f}" text-anchor="{anchor}" '
+                     f'font-family="{FONT_MONO}" font-size="13" font-weight="600" '
+                     f'fill="#E6EDF3">{escape(repo["name"])}</text>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="34" fill="#FF9E00" opacity="0.18"/>')
+    parts.append(f'<circle cx="{cx}" cy="{cy}" r="16" fill="#FF9E00"/>')
+    parts.append(f'<text x="{cx}" y="{cy + 52}" text-anchor="middle" font-family="{FONT_MONO}" '
+                 f'font-size="15" font-weight="700" fill="#E6EDF3">@npcmaul</text>')
+    parts.append(f'<text x="24" y="36" font-family="{FONT_MONO}" font-size="14" '
+                 f'font-weight="700" fill="#FF9E00">COSMIC TELEMETRY // NPCMAUL.TERMINAL</text>')
+    parts.append(f'<text x="24" y="412" font-family="{FONT_MONO}" font-size="13" '
+                 f'fill="#8B949E">REPOSITORIES: {len(repos):02d} \u2022 ORBIT: LIVE</text>')
+    parts.append(f'<text x="876" y="412" text-anchor="end" font-family="{FONT_MONO}" '
+                 f'font-size="13" fill="#8B949E">FOCUS: AI ARCHITECTURE \u2022 AGENTIC SYSTEMS \u2022 LEVERAGE</text>')
+    parts.append("</svg>\n")
+    return "".join(parts)
+
 def main() -> None:
     for mode in ("light", "dark"):
         write_svg(ASSETS / f"header-title-{mode}.svg", build_header_title(mode))
     write_svg(ASSETS / "typing-tagline.svg", build_typing_tagline())
     for slug, svg in build_individual_icons().items():
         write_svg(ICONS_DIR / f"{slug}.svg", svg)
-    print("Generated header, typing tagline, and 9 individual fallback icon SVGs.")
+    write_svg(ROOT / "galaxy.svg", build_galaxy(fetch_repos()))
+    print("Generated header, typing tagline, 9 fallback icons, and galaxy.")
 
 
 if __name__ == "__main__":
     main()
+
+
