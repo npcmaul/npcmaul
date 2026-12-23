@@ -32,19 +32,7 @@ Humans should direct systems, not repeat tasks. That principle defines my work t
 </p>
 
 <!--START_SECTION:waka-->
-**🐱 My GitHub Data** 
-
-> 📦 ? Used in GitHub's Storage 
- > 
-> 🏆 269 Contributions in the Year 2026
- > 
-> 🚫 Not Opted to Hire
- > 
-> 📜 16 Public Repositories 
- > 
-> 🔑 0 Private Repositories 
- > 
-**I'm an Early 🐤** 
+**I'm a Bear🐻‍❄️** 
 
 ```text
 🌞 Morning                28 commits          ██░░░░░░░░░░░░░░░░░░░░░░░   07.91 % 
