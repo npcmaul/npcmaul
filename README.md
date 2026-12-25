@@ -67,6 +67,8 @@ Antigravity CLI          3 hrs 52 mins       ███████░░░░�
 Opencode Cli             2 hrs 5 mins        ████░░░░░░░░░░░░░░░░░░░░░   15.32 % 
 Copilot                  1 hr 19 mins        ██░░░░░░░░░░░░░░░░░░░░░░░   09.70 % 
 Copilot CLI              34 mins             █░░░░░░░░░░░░░░░░░░░░░░░░   04.22 % 
+Antigravity IDE          5 mins              ░░░░░░░░░░░░░░░░░░░░░░░░░   00.68 % 
+Codex CLI                3 mins              ░░░░░░░░░░░░░░░░░░░░░░░░░   00.42 % 
 ```
 
 **I'm an Early 🐤** 
@@ -91,7 +93,7 @@ Sunday                   71 commits          █████░░░░░░�
 ```
 
 
- Last Updated on 24/12/2026 23:57:31 UTC
+ Last Updated on 25/12/2026 00:10:55 UTC
 <!--END_SECTION:waka-->
 
 <p>
