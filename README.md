@@ -36,41 +36,38 @@ Humans should direct systems, not repeat tasks. That principle defines my work t
 
 ```text
 💻 Operating System: 
-Agentic Linux - Omarchy  28 hrs 14 mins      █████████████████████████   100.00 % 
+Agentic Linux - Omarchy  26 hrs 50 mins      █████████████████████████   100.00 % 
 ```
 
 🤖 **AI Coding This Week** 
 
 ```text
-⏱ AI Coding Time: 26 hrs 30 mins (93.87%)
+⏱ AI Coding Time: 25 hrs 7 mins (93.56%)
 
-✍️ 79 lines written by AI, 82 lines written by hand (49.07% AI-written)
+✍️ 0 lines written by AI, 82 lines written by hand (0.0% AI-written)
 
-🔤 4,689,446 Input Tokens, 743,561 Output Tokens
+🔤 3,100,582 Input Tokens, 329,951 Output Tokens
 
-💵 $106.71 Estimated AI Cost This Week
+💵 $31.39 Estimated AI Cost This Week
 
-🧠 68 AI Sessions, 527 AI Prompts
+🧠 70 AI Sessions, 592 AI Prompts
 
 🔎 AI Coding Insights:
-⚖️ Balanced with AI — 49.07% of written lines came from AI
-📝 Concise Prompter — average 374 characters per prompt
+🧑‍💻 Mostly Hands-On — 0.0% of written lines came from AI
+📝 Concise Prompter — average 378 characters per prompt
 🔁 Iterative Prompter — average 8 prompts per session
-🚀 High AI Trust — 43.72% of changed lines were hand-edited
+🔍 Hands-On Reviewer — 100.0% of changed lines were hand-edited
 ```
 
 🔥 **Editors** 
 
 ```text
-Antigravity              11 hrs 21 mins      ██████████░░░░░░░░░░░░░░░   40.20 % 
-Antigravity IDE          8 hrs 20 mins       ███████░░░░░░░░░░░░░░░░░░   29.55 % 
-Antigravity CLI          2 hrs 58 mins       ███░░░░░░░░░░░░░░░░░░░░░░   10.52 % 
-Opencode Cli             2 hrs 5 mins        ██░░░░░░░░░░░░░░░░░░░░░░░   07.42 % 
-OpenCode                 1 hr 9 mins         █░░░░░░░░░░░░░░░░░░░░░░░░   04.08 % 
-Antigravity Desktop      1 hr                █░░░░░░░░░░░░░░░░░░░░░░░░   03.54 % 
-Copilot                  35 mins             █░░░░░░░░░░░░░░░░░░░░░░░░   02.11 % 
-Copilot CLI              22 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.34 % 
-Claude Code              20 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.23 % 
+Antigravity              11 hrs 21 mins      ███████████░░░░░░░░░░░░░░   42.30 % 
+Antigravity IDE          8 hrs 40 mins       ████████░░░░░░░░░░░░░░░░░   32.31 % 
+Antigravity CLI          4 hrs 19 mins       ████░░░░░░░░░░░░░░░░░░░░░   16.08 % 
+OpenCode                 1 hr 9 mins         █░░░░░░░░░░░░░░░░░░░░░░░░   04.29 % 
+Antigravity Desktop      1 hr                █░░░░░░░░░░░░░░░░░░░░░░░░   03.73 % 
+Claude Code              20 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.30 % 
 ```
 
 **I'm an Early 🐤** 
@@ -95,7 +92,7 @@ Sunday                   31 commits          ████░░░░░░░�
 ```
 
 
- Last Updated on 29/12/2026 23:54:11 UTC
+ Last Updated on 31/12/2026 00:12:46 UTC
 <!--END_SECTION:waka-->
 
 <p>
