@@ -36,38 +36,38 @@ Humans should direct systems, not repeat tasks. That principle defines my work t
 
 ```text
 💻 Operating System: 
-Agentic Linux - Omarchy  23 hrs 47 mins      █████████████████████████   100.00 % 
+Agentic Linux - Omarchy  19 hrs 41 mins      █████████████████████████   100.00 % 
 ```
 
 🤖 **AI Coding This Week** 
 
 ```text
-⏱ AI Coding Time: 22 hrs 3 mins (92.73%)
+⏱ AI Coding Time: 17 hrs 57 mins (91.21%)
 
 ✍️ 0 lines written by AI, 82 lines written by hand (0.0% AI-written)
 
-🔤 2,714,070 Input Tokens, 327,466 Output Tokens
+🔤 2,474,019 Input Tokens, 261,403 Output Tokens
 
-💵 $30.19 Estimated AI Cost This Week
+💵 $18.66 Estimated AI Cost This Week
 
-🧠 69 AI Sessions, 553 AI Prompts
+🧠 60 AI Sessions, 419 AI Prompts
 
 🔎 AI Coding Insights:
 🧑‍💻 Mostly Hands-On — 0.0% of written lines came from AI
-📝 Concise Prompter — average 391 characters per prompt
-🔁 Iterative Prompter — average 8 prompts per session
+📝 Concise Prompter — average 393 characters per prompt
+🔁 Iterative Prompter — average 7 prompts per session
 🔍 Hands-On Reviewer — 100.0% of changed lines were hand-edited
 ```
 
 🔥 **Editors** 
 
 ```text
-Antigravity IDE          8 hrs 40 mins       █████████░░░░░░░░░░░░░░░░   36.46 % 
-Antigravity              8 hrs 20 mins       █████████░░░░░░░░░░░░░░░░   35.06 % 
-Antigravity CLI          4 hrs 16 mins       ████░░░░░░░░░░░░░░░░░░░░░   17.96 % 
-OpenCode                 1 hr 9 mins         █░░░░░░░░░░░░░░░░░░░░░░░░   04.84 % 
-Antigravity Desktop      1 hr                █░░░░░░░░░░░░░░░░░░░░░░░░   04.20 % 
-Claude Code              20 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.47 % 
+Antigravity IDE          8 hrs 40 mins       ███████████░░░░░░░░░░░░░░   44.05 % 
+Antigravity              5 hrs 46 mins       ███████░░░░░░░░░░░░░░░░░░   29.30 % 
+Antigravity CLI          3 hrs 47 mins       █████░░░░░░░░░░░░░░░░░░░░   19.23 % 
+Antigravity Desktop      54 mins             █░░░░░░░░░░░░░░░░░░░░░░░░   04.60 % 
+Claude Code              20 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.77 % 
+OpenCode                 12 mins             ░░░░░░░░░░░░░░░░░░░░░░░░░   01.05 % 
 ```
 
 **I'm an Early 🐤** 
@@ -92,7 +92,7 @@ Sunday                   32 commits          ███░░░░░░░░�
 ```
 
 
- Last Updated on 31/12/2026 23:51:59 UTC
+ Last Updated on 01/01/2027 23:53:48 UTC
 <!--END_SECTION:waka-->
 
 <p>
